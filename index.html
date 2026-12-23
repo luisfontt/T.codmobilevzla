@@ -139,87 +139,168 @@
                 <div class="w-full h-1 bg-white absolute animate-scan"></div>
             </div>
 
-            <!-- ============================================= -->
-            <!-- 1. SECCIÓN: CP STORE (PRECIOS ACTUALIZADOS)   -->
-            <!-- ============================================= -->
-            <section class="mb-24 relative z-10" id="store-section">
-                <div class="max-w-5xl mx-auto">
-                    
-                    <!-- Título con Barras y Brillo Dorado -->
-                    <div class="flex items-center justify-center gap-4 mb-12 mt-4 px-2">
-                        <div class="hidden md:block h-2 flex-grow bg-gradient-to-l from-cod-gold/50 to-transparent skew-x-[20deg]"></div>
-                        <h2 class="text-5xl md:text-6xl font-military text-white uppercase tracking-wider text-center drop-shadow-[0_0_15px_rgba(229,193,0,0.5)]">
-                            <span class="text-cod-gold">CP</span> STORE
-                        </h2>
-                        <div class="hidden md:block h-2 flex-grow bg-gradient-to-r from-cod-gold/50 to-transparent skew-x-[20deg]"></div>
-                    </div>
+            <!-- ============================================== -->
+<!-- 1. SECCIÓN: CP STORE (PRECIOS AUTOMÁTICOS)     -->
+<!-- ============================================== -->
+<section class="mb-24 relative z-10" id="store-section">
+    <div class="max-w-5xl mx-auto">
+        
+        <!-- Título -->
+        <div class="flex items-center justify-center gap-4 mb-12 mt-4 px-2">
+            <div class="hidden md:block h-2 flex-grow bg-gradient-to-l from-cod-gold/50 to-transparent skew-x-[20deg]"></div>
+            <h2 class="text-5xl md:text-6xl font-military text-white uppercase tracking-wider text-center drop-shadow-[0_0_15px_rgba(229,193,0,0.5)]">
+                <span class="text-cod-gold">CP</span> STORE
+            </h2>
+            <div class="hidden md:block h-2 flex-grow bg-gradient-to-r from-cod-gold/50 to-transparent skew-x-[20deg]"></div>
+        </div>
 
-                    <!-- Grid de Paquetes (Cambiado a 4 columnas para que 8 cuadren perfecto) -->
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
-                        
-                        <!-- 80 CP -->
-                        <button onclick="openPurchaseModal('80 CP (1400 Bs)')" class="w-full group bg-[#0a0a0a] border border-white/10 hover:border-cod-gold transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer shadow-lg active:scale-95 hover:shadow-cod-gold/20">
-                            <span class="text-4xl md:text-5xl font-military text-white group-hover:scale-110 transition-transform drop-shadow-md">80 <span class="text-xs align-top text-gray-500 font-tech">CP</span></span>
-                            <div class="h-px w-10 bg-gray-700 my-3 group-hover:bg-cod-gold transition-colors"></div>
-                            <span class="text-xl font-tech font-bold text-cod-gold tracking-widest">1400 Bs.</span>
-                        </button>
+        <!-- Grid de 8 Paquetes -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
 
-                        <!-- 420 CP -->
-                        <button onclick="openPurchaseModal('420 CP (6,600 Bs)')" class="w-full group bg-[#0a0a0a] border border-white/10 hover:border-cod-gold transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer shadow-lg active:scale-95 hover:shadow-cod-gold/20">
-                            <span class="text-4xl md:text-5xl font-military text-white group-hover:scale-110 transition-transform drop-shadow-md">420 <span class="text-xs align-top text-gray-500 font-tech">CP</span></span>
-                            <div class="h-px w-10 bg-gray-700 my-3 group-hover:bg-cod-gold transition-colors"></div>
-                            <span class="text-xl font-tech font-bold text-cod-gold tracking-widest">6,600 Bs.</span>
-                        </button>
+            <!-- 80 CP -->
+            <button type="button" onclick="seleccionarPaqueteCP(this)" data-paquete="80 CP" data-usdt="1.5"
+                class="cp-card relative w-full group bg-[#0a0a0a] border border-white/10 hover:border-cod-gold transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer shadow-lg active:scale-95 hover:shadow-cod-gold/20">
+                <span class="text-2xl md:text-3xl font-military text-white group-hover:scale-105 transition-transform">
+                    80 <span class="text-xs align-top text-gray-500 font-tech">CP</span>
+                </span>
+                <div class="h-px w-10 bg-gray-700 my-2.5 group-hover:bg-cod-gold transition-colors"></div>
+                <span class="precio-bs text-2xl md:text-3xl font-tech font-bold text-cod-gold tracking-wide leading-none">
+                    ...
+                </span>
+                <span class="text-xs font-tech text-gray-400 tracking-widest mt-1.5 uppercase">
+                    1.5 USDT
+                </span>
+            </button>
 
-                        <!-- 880 CP (Popular) -->
-                        <button onclick="openPurchaseModal('880 CP (12,300 Bs)')" class="w-full group bg-[#0a0a0a] border border-white/10 hover:border-cod-gold transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer relative shadow-lg active:scale-95 hover:shadow-cod-gold/20">
-                            <div class="absolute top-0 right-0 bg-cod-gold text-black text-[9px] font-black px-2 py-0.5 font-tech tracking-wider">POPULAR</div>
-                            <span class="text-4xl md:text-5xl font-military text-white group-hover:scale-110 transition-transform drop-shadow-md">880 <span class="text-xs align-top text-gray-500 font-tech">CP</span></span>
-                            <div class="h-px w-10 bg-gray-700 my-3 group-hover:bg-cod-gold transition-colors"></div>
-                            <span class="text-xl font-tech font-bold text-cod-gold tracking-widest">12,300 Bs.</span>
-                        </button>
+            <!-- 420 CP -->
+            <button type="button" onclick="seleccionarPaqueteCP(this)" data-paquete="420 CP" data-usdt="7"
+                class="cp-card relative w-full group bg-[#0a0a0a] border border-white/10 hover:border-cod-gold transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer shadow-lg active:scale-95 hover:shadow-cod-gold/20">
+                <span class="text-2xl md:text-3xl font-military text-white group-hover:scale-105 transition-transform">
+                    420 <span class="text-xs align-top text-gray-500 font-tech">CP</span>
+                </span>
+                <div class="h-px w-10 bg-gray-700 my-2.5 group-hover:bg-cod-gold transition-colors"></div>
+                <span class="precio-bs text-2xl md:text-3xl font-tech font-bold text-cod-gold tracking-wide leading-none">
+                    ...
+                </span>
+                <span class="text-xs font-tech text-gray-400 tracking-widest mt-1.5 uppercase">
+                    7 USDT
+                </span>
+            </button>
 
-                        <!-- 2,400 CP -->
-                        <button onclick="openPurchaseModal('2,400 CP (27,500 Bs)')" class="w-full group bg-[#0a0a0a] border border-white/10 hover:border-cod-gold transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer shadow-lg active:scale-95 hover:shadow-cod-gold/20">
-                            <span class="text-3xl md:text-5xl font-military text-white group-hover:scale-110 transition-transform drop-shadow-md">2,400 <span class="text-xs align-top text-gray-500 font-tech">CP</span></span>
-                            <div class="h-px w-10 bg-gray-700 my-3 group-hover:bg-cod-gold transition-colors"></div>
-                            <span class="text-xl font-tech font-bold text-cod-gold tracking-widest">27,500 Bs.</span>
-                        </button>
+            <!-- 880 CP -->
+            <button type="button" onclick="seleccionarPaqueteCP(this)" data-paquete="880 CP" data-usdt="13"
+                class="cp-card relative w-full group bg-[#0a0a0a] border border-white/10 hover:border-cod-gold transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer shadow-lg active:scale-95 hover:shadow-cod-gold/20">
+                <div class="absolute top-0 right-0 bg-cod-gold text-black text-[9px] font-bold px-2 py-0.5 font-tech">POPULAR</div>
+                <span class="text-2xl md:text-3xl font-military text-white group-hover:scale-105 transition-transform">
+                    880 <span class="text-xs align-top text-gray-500 font-tech">CP</span>
+                </span>
+                <div class="h-px w-10 bg-gray-700 my-2.5 group-hover:bg-cod-gold transition-colors"></div>
+                <span class="precio-bs text-2xl md:text-3xl font-tech font-bold text-cod-gold tracking-wide leading-none">
+                    ...
+                </span>
+                <span class="text-xs font-tech text-gray-400 tracking-widest mt-1.5 uppercase">
+                    13 USDT
+                </span>
+            </button>
 
-                        <!-- 5,000 CP -->
-                        <button onclick="openPurchaseModal('5,000 CP (55,100 Bs)')" class="w-full group bg-[#0a0a0a] border border-white/10 hover:border-cod-gold transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer shadow-lg active:scale-95 hover:shadow-cod-gold/20">
-                            <span class="text-3xl md:text-5xl font-military text-white group-hover:scale-110 transition-transform drop-shadow-md">5,000 <span class="text-xs align-top text-gray-500 font-tech">CP</span></span>
-                            <div class="h-px w-10 bg-gray-700 my-3 group-hover:bg-cod-gold transition-colors"></div>
-                            <span class="text-xl font-tech font-bold text-cod-gold tracking-widest">55,100 Bs.</span>
-                        </button>
+            <!-- 2400 CP -->
+            <button type="button" onclick="seleccionarPaqueteCP(this)" data-paquete="2400 CP" data-usdt="29"
+                class="cp-card relative w-full group bg-[#0a0a0a] border border-white/10 hover:border-cod-gold transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer shadow-lg active:scale-95 hover:shadow-cod-gold/20">
+                <span class="text-2xl md:text-3xl font-military text-white group-hover:scale-105 transition-transform">
+                    2400 <span class="text-xs align-top text-gray-500 font-tech">CP</span>
+                </span>
+                <div class="h-px w-10 bg-gray-700 my-2.5 group-hover:bg-cod-gold transition-colors"></div>
+                <span class="precio-bs text-2xl md:text-3xl font-tech font-bold text-cod-gold tracking-wide leading-none">
+                    ...
+                </span>
+                <span class="text-xs font-tech text-gray-400 tracking-widest mt-1.5 uppercase">
+                    29 USDT
+                </span>
+            </button>
 
-                        <!-- 10,800 CP (Máximo) -->
-                        <button onclick="openPurchaseModal('10,800 CP (110,200 Bs)')" class="w-full group bg-[#0a0a0a] border border-cod-gold/40 hover:border-cod-gold transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer relative shadow-[0_0_15px_rgba(229,193,0,0.1)] active:scale-95 hover:shadow-cod-gold/30">
-                            <div class="absolute top-0 right-0 bg-orange-600 text-white text-[9px] font-black px-2 py-0.5 animate-pulse font-tech tracking-wider">MÁXIMO</div>
-                            <span class="text-3xl md:text-4xl font-military text-white group-hover:scale-110 transition-transform text-glow-gold">10,800 <span class="text-xs align-top text-gray-500 font-tech">CP</span></span>
-                            <div class="h-px w-10 bg-cod-gold my-3"></div>
-                            <span class="text-xl font-tech font-bold text-cod-gold tracking-widest">110,200 Bs.</span>
-                        </button>
+            <!-- 5000 CP -->
+            <button type="button" onclick="seleccionarPaqueteCP(this)" data-paquete="5000 CP" data-usdt="58"
+                class="cp-card relative w-full group bg-[#0a0a0a] border border-white/10 hover:border-cod-gold transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer shadow-lg active:scale-95 hover:shadow-cod-gold/20">
+                <span class="text-2xl md:text-3xl font-military text-white group-hover:scale-105 transition-transform">
+                    5000 <span class="text-xs align-top text-gray-500 font-tech">CP</span>
+                </span>
+                <div class="h-px w-10 bg-gray-700 my-2.5 group-hover:bg-cod-gold transition-colors"></div>
+                <span class="precio-bs text-2xl md:text-3xl font-tech font-bold text-cod-gold tracking-wide leading-none">
+                    ...
+                </span>
+                <span class="text-xs font-tech text-gray-400 tracking-widest mt-1.5 uppercase">
+                    58 USDT
+                </span>
+            </button>
 
-                        <!-- PASE SEMANAL (NUEVO) -->
-                        <button onclick="openPurchaseModal('Pase Semanal (1400 Bs)')" class="w-full group bg-[#0a0a0a] border border-white/10 hover:border-blue-500 transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer shadow-lg active:scale-95 hover:shadow-blue-500/20">
-                            <div class="absolute top-0 right-0 bg-blue-600 text-white text-[8px] md:text-[9px] font-black px-2 py-0.5 font-tech tracking-wider">SUMINISTRO</div>
-                            <span class="text-2xl md:text-3xl font-military text-white group-hover:scale-110 transition-transform drop-shadow-md text-glow-white mt-1">SEMANAL</span>
-                            <div class="h-px w-10 bg-gray-700 my-3 group-hover:bg-blue-500 transition-colors"></div>
-                            <span class="text-xl font-tech font-bold text-cod-gold tracking-widest">1400 Bs.</span>
-                        </button>
+            <!-- 10800 CP -->
+            <button type="button" onclick="seleccionarPaqueteCP(this)" data-paquete="10800 CP" data-usdt="114"
+                class="cp-card relative w-full group bg-[#0a0a0a] border border-white/10 hover:border-cod-gold transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer shadow-lg active:scale-95 hover:shadow-cod-gold/20">
+                <div class="absolute top-0 right-0 bg-red-600 text-white text-[9px] font-bold px-2 py-0.5 font-tech">MÁXIMO</div>
+                <span class="text-2xl md:text-3xl font-military text-white group-hover:scale-105 transition-transform">
+                    10800 <span class="text-xs align-top text-gray-500 font-tech">CP</span>
+                </span>
+                <div class="h-px w-10 bg-gray-700 my-2.5 group-hover:bg-cod-gold transition-colors"></div>
+                <span class="precio-bs text-2xl md:text-3xl font-tech font-bold text-cod-gold tracking-wide leading-none">
+                    ...
+                </span>
+                <span class="text-xs font-tech text-gray-400 tracking-widest mt-1.5 uppercase">
+                    114 USDT
+                </span>
+            </button>
 
-                        <!-- PASE MENSUAL (NUEVO) -->
-                        <button onclick="openPurchaseModal('Pase Mensual (6,600 Bs)')" class="w-full group bg-[#0a0a0a] border border-white/10 hover:border-purple-500 transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer shadow-lg active:scale-95 hover:shadow-purple-500/20">
-                            <div class="absolute top-0 right-0 bg-purple-600 text-white text-[8px] md:text-[9px] font-black px-2 py-0.5 font-tech tracking-wider">SUMINISTRO</div>
-                            <span class="text-2xl md:text-3xl font-military text-white group-hover:scale-110 transition-transform drop-shadow-md text-glow-white mt-1">MENSUAL</span>
-                            <div class="h-px w-10 bg-gray-700 my-3 group-hover:bg-purple-500 transition-colors"></div>
-                            <span class="text-xl font-tech font-bold text-cod-gold tracking-widest">6,600 Bs.</span>
-                        </button>
-                        
-                    </div>
-                </div>
-            </section>
+            <!-- Pase Semanal -->
+            <button type="button" onclick="seleccionarPaqueteCP(this)" data-paquete="Pase de Suministros Semanal" data-usdt="1.5"
+                class="cp-card relative w-full group bg-[#0a0a0a] border border-blue-500/30 hover:border-blue-400 transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer shadow-lg active:scale-95 hover:shadow-blue-500/20">
+                <div class="absolute top-0 right-0 bg-blue-600 text-white text-[9px] font-bold px-2 py-0.5 font-tech">SUMINISTROS</div>
+                <span class="text-xl md:text-2xl font-military text-white group-hover:scale-105 transition-transform uppercase text-center">
+                    Semanal
+                </span>
+                <div class="h-px w-10 bg-gray-700 my-2.5 group-hover:bg-blue-400 transition-colors"></div>
+                <span class="precio-bs text-2xl md:text-3xl font-tech font-bold text-blue-400 tracking-wide leading-none">
+                    ...
+                </span>
+                <span class="text-xs font-tech text-gray-400 tracking-widest mt-1.5 uppercase">
+                    1.5 USDT
+                </span>
+            </button>
+
+            <!-- Pase Mensual -->
+            <button type="button" onclick="seleccionarPaqueteCP(this)" data-paquete="Pase de Suministros Mensual" data-usdt="5.5"
+                class="cp-card relative w-full group bg-[#0a0a0a] border border-purple-500/30 hover:border-purple-400 transition-all duration-300 p-5 flex flex-col items-center justify-center tactical-border overflow-hidden cursor-pointer shadow-lg active:scale-95 hover:shadow-purple-500/20">
+                <div class="absolute top-0 right-0 bg-purple-600 text-white text-[9px] font-bold px-2 py-0.5 font-tech">SUMINISTROS</div>
+                <span class="text-xl md:text-2xl font-military text-white group-hover:scale-105 transition-transform uppercase text-center">
+                    Mensual
+                </span>
+                <div class="h-px w-10 bg-gray-700 my-2.5 group-hover:bg-purple-400 transition-colors"></div>
+                <span class="precio-bs text-2xl md:text-3xl font-tech font-bold text-purple-400 tracking-wide leading-none">
+                    ...
+                </span>
+                <span class="text-xs font-tech text-gray-400 tracking-widest mt-1.5 uppercase">
+                    5.5 USDT
+                </span>
+            </button>
+
+        </div>
+
+        <!-- Botón Refrescar Precios -->
+        <div class="mt-8 flex flex-col items-center justify-center">
+            <button id="btnRefrescarPrecios" type="button" onclick="actualizarPreciosTienda(true)"
+                class="inline-flex items-center gap-2.5 px-6 py-3 bg-[#0a0a0a] border border-cod-gold/40 hover:border-cod-gold hover:bg-cod-gold/10 text-cod-gold font-tech font-bold uppercase text-sm tracking-widest tactical-border transition-all active:scale-95 cursor-pointer">
+                <svg id="iconoRefrescar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="transition-transform duration-500">
+                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                    <path d="M3 3v5h5"/>
+                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                    <path d="M16 16h5v5"/>
+                </svg>
+                <span id="textoRefrescar">Refrescar precios</span>
+            </button>
+        </div>
+
+    </div>
+</section>
 
             <!-- ============================================= -->
             <!-- SECCIÓN: TUTORIALES IMPORTANTES (INSTAGRAM)   -->
@@ -1693,6 +1774,93 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
             if (m) m.classList.add('opacity-0', 'pointer-events-none');
         }
     </script>
+
+            // ==============================================
+        // SISTEMA DE PRECIOS AUTOMÁTICOS EN BOLÍVARES
+        // ==============================================
+        const API_TASA_URL = "https://ve.dolarapi.com/v1/dolares/paralelo";
+        const AJUSTE_TASA = 1.035;
+        const STORAGE_KEY_TASA = "tcod_ultima_tasa";
+
+        async function obtenerTasaEnVivo() {
+            try {
+                const respuesta = await fetch(`${API_TASA_URL}?t=${Date.now()}`, { cache: "no-store" });
+                if (!respuesta.ok) throw new Error("Respuesta inválida");
+                const datos = await respuesta.json();
+                const tasa = parseFloat(datos.promedio);
+
+                if (!isNaN(tasa) && tasa > 0) {
+                    localStorage.setItem(STORAGE_KEY_TASA, tasa.toString());
+                    return tasa;
+                }
+                throw new Error("Tasa no válida");
+            } catch (error) {
+                console.warn("Error al consultar tasa en vivo:", error);
+                const tasaGuardada = parseFloat(localStorage.getItem(STORAGE_KEY_TASA));
+                return (!isNaN(tasaGuardada) && tasaGuardada > 0) ? tasaGuardada : null;
+            }
+        }
+
+        function formatearBolivares(monto) {
+            return Math.ceil(monto).toLocaleString("es-VE", {
+                maximumFractionDigits: 0
+            }) + " Bs.";
+        }
+
+        async function actualizarPreciosTienda(esClickManual = false) {
+            const btn = document.getElementById("btnRefrescarPrecios");
+            const icono = document.getElementById("iconoRefrescar");
+            const texto = document.getElementById("textoRefrescar");
+
+            if (btn) btn.disabled = true;
+            if (icono) icono.classList.add("animate-spin");
+            if (texto) texto.textContent = "Actualizando...";
+
+            const tasa = await obtenerTasaEnVivo();
+            const tarjetas = document.querySelectorAll(".cp-card");
+
+            tarjetas.forEach((tarjeta) => {
+                const etiquetaBs = tarjeta.querySelector(".precio-bs");
+                if (tasa) {
+                    const precioUsdt = parseFloat(tarjeta.getAttribute("data-usdt"));
+                    const textoBs = formatearBolivares(precioUsdt * tasa * AJUSTE_TASA);
+                    if (etiquetaBs) etiquetaBs.textContent = textoBs;
+                    tarjeta.setAttribute("data-bs-actual", textoBs);
+                } else {
+                    if (etiquetaBs) etiquetaBs.textContent = "Consultar";
+                    tarjeta.setAttribute("data-bs-actual", "Precio por confirmar");
+                }
+            });
+
+            if (icono) icono.classList.remove("animate-spin");
+            if (btn) btn.disabled = false;
+
+            if (texto) {
+                if (esClickManual) {
+                    texto.textContent = tasa ? "¡Precios actualizados!" : "Reintentar";
+                    setTimeout(() => {
+                        texto.textContent = "Refrescar precios";
+                    }, 1800);
+                } else {
+                    texto.textContent = "Refrescar precios";
+                }
+            }
+        }
+
+        function seleccionarPaqueteCP(boton) {
+            const nombrePaquete = boton.getAttribute("data-paquete");
+            const precioBs = boton.getAttribute("data-bs-actual") || "Precio por confirmar";
+            const precioUsdt = boton.getAttribute("data-usdt");
+
+            if (typeof openPurchaseModal === "function") {
+                openPurchaseModal(`${nombrePaquete} (${precioBs} / ${precioUsdt} USDT)`);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            actualizarPreciosTienda(false);
+        });
+    
                 
 </body>
                 
