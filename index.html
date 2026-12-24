@@ -1762,7 +1762,10 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
                 hall: document.getElementById('view-hall'),
                 accounts: document.getElementById('view-accounts'),
                 merch: document.getElementById('view-merch'),
-                tiktok: document.getElementById('view-tiktok')
+                tiktok: document.getElementById('view-tiktok'),
+                names: document.getElementById('view-names')
+            };
+                            
             };
             Object.values(views).forEach(v => { if(v) v.classList.add('hidden'); });
             if(views[view]) views[view].classList.remove('hidden');
@@ -2197,7 +2200,446 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
         }
                 </script>
         
-    
+        <script>
+        // ==============================================
+        // GENERADOR DE NOMBRES TÁCTICOS (ESTILO CODM)
+        // ==============================================
+        const MAPA_LETRAS_CODM = {
+            a: "Ⱥ", A: "Ⱥ", b: "ß", B: "ẞ", c: "č", C: "Ç", d: "Đ", D: "Ɗ",
+            e: "ë", E: "Ë", f: "ƒ", F: "Ƒ", g: "Ġ", G: "Ġ", h: "ӈ", H: "Ӈ",
+            i: "į", I: "Į", k: "ӄ", K: "Ӄ", l: "Ł", L: "Ł", m: "Ӎ", M: "Ӎ",
+            n: "ŋ", N: "Ɲ", o: "ø", O: "Ø", p: "ア", P: "ア", r: "я", R: "Ɍ",
+            s: "§", S: "Ƨ", t: "Ƭ", T: "Ƭ", u: "ü", U: "Ü", v: "ꪜ", V: "ꪜ",
+            w: "ฬ", W: "Ш", x: "×", X: "メ", y: "ƴ", Y: "¥", z: "ƶ", Z: "ɀ"
+        };
+
+        // 1. Símbolos raros y decorativos primero (verificados en CODM)
+        const SIMBOLOS_RAROS_CODM = [
+            "亗", "乄", "丨", "・", "۞", "۝", "۝҉", "ৡึ", "ॐ", "๛",
+            "¶", "¤", "¬", "°", "¹", "³", "~", "^", "|", "•", "_",
+            "剣", "刀", "女", "蛇", "火", "木", "人", "仒", "及", "艾",
+            "シ", "ツ", "ゝ", "모", "এ", "ঐ", "ঞ", "ৎ", "۶", "ڪ", "گ",
+            "×", "乂", "メ", "★", "✦", "❖", "†"
+        ];
+
+        // 2. Variantes de letras agrupadas en orden alfabético (A - Z)
+        const LETRAS_VARIANTES_CODM = [
+            { letra: "A", items: ["Ⱥ", "Ʌ", "Ѧ", "ƛ", "Æ", "æ", "Â", "â", "å", "ã", "ą", "ꫝ", "@"] },
+            { letra: "B", items: ["ß", "ẞ", "Ƅ", "В", "乃"] },
+            { letra: "C", items: ["Ç", "č", "©"] },
+            { letra: "D", items: ["Đ", "Ɗ", "Д"] },
+            { letra: "E", items: ["Ë", "è", "ë", "ē", "ę", "э", "モ", "乇"] },
+            { letra: "F", items: ["Ƒ", "ƒ", "ғ"] },
+            { letra: "G", items: ["Ġ"] },
+            { letra: "H", items: ["Ӈ", "ӈ", "ん"] },
+            { letra: "I", items: ["İ", "Ī", "Į", "Ḯ", "î", "ï", "į", "أ"] },
+            { letra: "K", items: ["Ӄ", "ӄ"] },
+            { letra: "L", items: ["Ł"] },
+            { letra: "M", items: ["Ӎ"] },
+            { letra: "N", items: ["Ɲ", "Ń", "Ň", "ņ", "ŋ", "И", "и", "ꫜ"] },
+            { letra: "O", items: ["Ø", "ø", "Ó", "Ô", "ö"] },
+            { letra: "P", items: ["ア"] },
+            { letra: "R", items: ["Ř", "Ɍ", "Ʀ", "ŕ", "ř", "я"] },
+            { letra: "S", items: ["§", "Ƨ", "Ʃ", "ち"] },
+            { letra: "T", items: ["Ƭ"] },
+            { letra: "U", items: ["Ü", "ü", "Ū"] },
+            { letra: "V", items: ["ꪜ"] },
+            { letra: "W", items: ["ฬ", "Ш"] },
+            { letra: "X", items: ["×", "メ", "乂"] },
+            { letra: "Y", items: ["¥", "ƴ"] },
+            { letra: "Z", items: ["ƶ", "ɀ"] }
+        ];
+
+        const NOMBRES_ALEATORIOS_CODM = [
+            "Ghost", "Viper", "Kratos", "Shadow", "Reaper", "Phantom",
+            "Sniper", "Venom", "Titan", "Cobra", "Fury", "Spectre"
+        ];
+
+        let filtroNickActual = "todos";
+        let filtroTecladoActual = "todo";
+        let resultadosNickGenerados = [];
+        let timerToastNick = null;
+
+        function convertirTextoProCODM(texto) {
+            return Array.from(texto).map((ch) => MAPA_LETRAS_CODM[ch] || ch).join("");
+        }
+
+        function escaparHtmlCODM(texto) {
+            return texto
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function cambiarTabNombres(tab) {
+            const panelEstilos = document.getElementById("panelNombresEstilos");
+            const panelManual = document.getElementById("panelNombresManual");
+            const btnEstilos = document.getElementById("tabBtnEstilos");
+            const btnManual = document.getElementById("tabBtnManual");
+
+            if (tab === "manual") {
+                if (panelEstilos) panelEstilos.classList.add("hidden");
+                if (panelManual) panelManual.classList.remove("hidden");
+                if (btnEstilos) btnEstilos.classList.remove("codm-tab-active");
+                if (btnManual) btnManual.classList.add("codm-tab-active");
+                actualizarContadorManual();
+            } else {
+                if (panelManual) panelManual.classList.add("hidden");
+                if (panelEstilos) panelEstilos.classList.remove("hidden");
+                if (btnManual) btnManual.classList.remove("codm-tab-active");
+                if (btnEstilos) btnEstilos.classList.add("codm-tab-active");
+            }
+        }
+
+        function filtrarEstilosNick(categoria, boton) {
+            filtroNickActual = categoria;
+            document.querySelectorAll(".filtro-nick-btn").forEach((b) => {
+                b.className = "filtro-nick-btn px-2.5 py-1 text-[11px] font-tech font-bold uppercase tracking-wider bg-[#37414c] text-gray-200 border border-white/15 hover:border-white/40 cursor-pointer";
+            });
+            if (boton) {
+                boton.className = "filtro-nick-btn px-2.5 py-1 text-[11px] font-tech font-bold uppercase tracking-wider bg-[#e8f0f6] text-[#1a2026] border border-white cursor-pointer";
+            }
+            renderizarEstilosNick();
+        }
+
+        function construirCatalogoNicks(base, tag) {
+            const pro = convertirTextoProCODM(base);
+            const mayus = base.toUpperCase();
+            const prefijo = tag ? `${tag}` : "";
+
+            return [
+                { cat: "tryhard", tag: "TRYHARD", nick: prefijo ? `${prefijo}乄${base}` : `亗${base}亗` },
+                { cat: "tryhard", tag: "TRYHARD", nick: prefijo ? `${prefijo}丨${base}` : `${base}×GØD` },
+                { cat: "tryhard", tag: "TRYHARD", nick: prefijo ? `${prefijo}・${base}` : `メ${base}メ` },
+                { cat: "tryhard", tag: "TRYHARD", nick: prefijo ? `${prefijo}ㅤ${base}` : `${base}シ` },
+                { cat: "tryhard", tag: "TRYHARD", nick: prefijo ? `${prefijo}乂${base}` : `ア¹丨${base}` },
+                { cat: "marcos", tag: "MARCO", nick: prefijo ? `亗${prefijo}丨${base}` : `۞${base}۞` },
+                { cat: "marcos", tag: "MARCO", nick: prefijo ? `۝${prefijo}・${base}۝` : `۝${base}۝` },
+                { cat: "marcos", tag: "MARCO", nick: prefijo ? `¶${prefijo}_${base}¶` : `¶${base}¶` },
+                { cat: "marcos", tag: "MARCO", nick: prefijo ? `『${prefijo}』${base}` : `『${base}』` },
+                { cat: "letras", tag: "LETRAS PRO", nick: prefijo ? `${prefijo}乄${pro}` : `亗${pro}亗` },
+                { cat: "letras", tag: "LETRAS PRO", nick: prefijo ? `${prefijo}丨${pro}` : `§亗丨${pro}` },
+                { cat: "letras", tag: "LETRAS PRO", nick: prefijo ? `${prefijo}・${pro}` : `ৡึ${pro}亗` },
+                { cat: "letras", tag: "LETRAS PRO", nick: prefijo ? `${prefijo}剣${mayus}` : `剣${pro}シ` }
+            ];
+        }
+
+        function renderizarEstilosNick() {
+            const inputBase = document.getElementById("inputNickBase");
+            const inputTag = document.getElementById("inputClanTag");
+            const contadorBase = document.getElementById("contadorBaseNick");
+            const contenedor = document.getElementById("listaEstilosNick");
+            if (!contenedor) return;
+
+            const textoReal = (inputBase ? inputBase.value : "").trim();
+            const tagReal = (inputTag ? inputTag.value : "").trim();
+            const base = textoReal || "Ghost";
+
+            if (contadorBase) {
+                contadorBase.textContent = `${textoReal.length}/14`;
+                contadorBase.className = textoReal.length > 14
+                    ? "absolute right-2.5 text-xs font-tech font-bold text-red-400"
+                    : "absolute right-2.5 text-xs font-tech font-bold text-[#F8D027]";
+            }
+
+            const catalogo = construirCatalogoNicks(base, tagReal);
+            resultadosNickGenerados = filtroNickActual === "todos"
+                ? catalogo
+                : catalogo.filter((item) => item.cat === filtroNickActual);
+
+            contenedor.innerHTML = resultadosNickGenerados.map((item, idx) => {
+                const largo = item.nick.length;
+                const excede = largo > 14;
+                const colorContador = excede ? "text-red-400" : "text-[#F8D027]";
+                const textoEstado = excede ? `${largo}/14 · EXCEDE LÍMITE` : `${largo}/14`;
+
+                return `
+                    <div class="codm-friend-row px-3 py-2.5 flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex items-center gap-3">
+                            <div class="w-9 h-9 bg-[#1f262e] border border-white/25 flex items-center justify-center shrink-0 text-[#F8D027] font-tech font-bold text-[10px] tracking-tighter">
+                                ${idx + 1 < 10 ? "0" + (idx + 1) : idx + 1}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-white font-tech font-bold text-base md:text-lg tracking-wide truncate">
+                                    ${escaparHtmlCODM(item.nick)}
+                                </div>
+                                <div class="flex items-center gap-2 text-[11px] font-tech uppercase tracking-wider">
+                                    <span class="${colorContador} font-bold flex items-center gap-1">
+                                        <span>★</span> ${textoEstado}
+                                    </span>
+                                    <span class="text-gray-400">• ${item.tag}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="enviarAManualNick(${idx})" title="Personalizar en Armador Manual"
+                                class="codm-icon-square w-9 h-9 flex items-center justify-center cursor-pointer active:scale-90 transition-transform">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            </button>
+                            <button type="button" onclick="copiarNickGenerado(${idx}, this)" title="Copiar nombre"
+                                class="codm-icon-square px-3 h-9 flex items-center gap-1.5 font-tech font-bold text-xs uppercase tracking-wider cursor-pointer active:scale-90 transition-transform">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="1"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                                <span>COPIAR</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // --- Teclado Manual Organizado (Símbolos primero + Letras A-Z) ---
+        function filtrarTecladoManual(modo, boton) {
+            filtroTecladoActual = modo;
+            document.querySelectorAll(".filtro-teclado-btn").forEach((b) => {
+                b.className = "filtro-teclado-btn px-2 py-0.5 text-[10px] font-tech font-bold uppercase tracking-wider bg-[#37414c] text-gray-200 border border-white/15 cursor-pointer";
+            });
+            if (boton) {
+                boton.className = "filtro-teclado-btn px-2 py-0.5 text-[10px] font-tech font-bold uppercase tracking-wider bg-[#e8f0f6] text-[#1a2026] border border-white cursor-pointer";
+            }
+            renderizarTecladoManual();
+        }
+
+        function renderizarTecladoManual() {
+            const contenedor = document.getElementById("tecladoManualCODM");
+            if (!contenedor) return;
+
+            let html = "";
+
+            // 1. Símbolos raros (siempre primero)
+            if (filtroTecladoActual === "todo" || filtroTecladoActual === "simbolos") {
+                const botonesSimbolos = SIMBOLOS_RAROS_CODM.map((sim) => {
+                    const seguro = escaparHtmlCODM(sim);
+                    return `<button type="button" data-simbolo="${seguro}" onclick="insertarDesdeBoton(this)"
+                        class="codm-icon-square h-9 min-w-[2.25rem] px-1 text-base font-bold flex items-center justify-center cursor-pointer active:scale-90">${seguro}</button>`;
+                }).join("");
+
+                html += `
+                    <div class="bg-[#252d36] border border-white/10 p-2.5">
+                        <div class="text-[10px] font-tech font-bold text-[#F8D027] uppercase tracking-widest mb-2">
+                            ★ Símbolos Raros y Decorativos
+                        </div>
+                        <div class="grid grid-cols-7 sm:grid-cols-10 gap-1.5">
+                            ${botonesSimbolos}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 2. Variantes de letras en orden alfabético A - Z
+            if (filtroTecladoActual === "todo" || filtroTecladoActual === "letras") {
+                const filasLetras = LETRAS_VARIANTES_CODM.map((grupo) => {
+                    const botones = grupo.items.map((car) => {
+                        const seguro = escaparHtmlCODM(car);
+                        return `<button type="button" data-simbolo="${seguro}" onclick="insertarDesdeBoton(this)"
+                            class="codm-icon-square w-9 h-9 text-base font-bold flex items-center justify-center cursor-pointer active:scale-90">${seguro}</button>`;
+                    }).join("");
+
+                    return `
+                        <div class="flex items-start gap-2 py-1.5 border-b border-white/10 last:border-b-0">
+                            <span class="w-7 h-9 bg-[#F8D027] text-[#161c22] font-tech font-bold text-sm flex items-center justify-center shrink-0">
+                                ${grupo.letra}
+                            </span>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${botones}
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                html += `
+                    <div class="bg-[#252d36] border border-white/10 p-2.5">
+                        <div class="text-[10px] font-tech font-bold text-[#F8D027] uppercase tracking-widest mb-1.5">
+                            ★ Variantes de Letras (A – Z)
+                        </div>
+                        <div>${filasLetras}</div>
+                    </div>
+                `;
+            }
+
+            contenedor.innerHTML = html;
+        }
+
+        function insertarDesdeBoton(boton) {
+            const sim = boton.getAttribute("data-simbolo");
+            if (sim) insertarSimboloManual(sim);
+        }
+
+        function generarNickAleatorio() {
+            const inputBase = document.getElementById("inputNickBase");
+            if (!inputBase) return;
+            const elegido = NOMBRES_ALEATORIOS_CODM[Math.floor(Math.random() * NOMBRES_ALEATORIOS_CODM.length)];
+            inputBase.value = elegido;
+            renderizarEstilosNick();
+        }
+
+        function limpiarCamposNick() {
+            const inputBase = document.getElementById("inputNickBase");
+            const inputTag = document.getElementById("inputClanTag");
+            if (inputBase) inputBase.value = "";
+            if (inputTag) inputTag.value = "";
+            renderizarEstilosNick();
+        }
+
+        function enviarAManualNick(idx) {
+            const item = resultadosNickGenerados[idx];
+            if (!item) return;
+            const inputManual = document.getElementById("inputNickManual");
+            if (inputManual) inputManual.value = item.nick;
+            cambiarTabNombres("manual");
+        }
+
+        function copiarNickGenerado(idx, boton) {
+            const item = resultadosNickGenerados[idx];
+            if (!item) return;
+            copiarTextoNickCODM(item.nick, boton);
+        }
+
+        // --- Funciones del Armador Manual ---
+        function actualizarContadorManual() {
+            const input = document.getElementById("inputNickManual");
+            const badge = document.getElementById("contadorManualNick");
+            if (!input || !badge) return;
+            const largo = input.value.length;
+            badge.textContent = largo > 14 ? `${largo} / 14 (EXCEDE)` : `${largo} / 14`;
+            badge.className = largo > 14
+                ? "text-xs font-tech font-bold px-2 py-0.5 bg-red-950/80 border border-red-400 text-red-300"
+                : "text-xs font-tech font-bold px-2 py-0.5 bg-[#2d3640] border border-white/15 text-[#F8D027]";
+        }
+
+        function insertarSimboloManual(simbolo) {
+            const input = document.getElementById("inputNickManual");
+            if (!input) return;
+            const inicio = input.selectionStart ?? input.value.length;
+            const fin = input.selectionEnd ?? input.value.length;
+            input.value = input.value.slice(0, inicio) + simbolo + input.value.slice(fin);
+            const nuevaPos = inicio + simbolo.length;
+            input.focus();
+            input.setSelectionRange(nuevaPos, nuevaPos);
+            actualizarContadorManual();
+        }
+
+        function envolverConMarcoManual(izq, der) {
+            const input = document.getElementById("inputNickManual");
+            if (!input) return;
+            const actual = input.value.trim() || "Ghost";
+            input.value = `${izq}${actual}${der}`;
+            actualizarContadorManual();
+        }
+
+        function convertirManualALetrasPro() {
+            const input = document.getElementById("inputNickManual");
+            if (!input || !input.value) return;
+            input.value = convertirTextoProCODM(input.value);
+            actualizarContadorManual();
+        }
+
+        function deshacerManualNick() {
+            const input = document.getElementById("inputNickManual");
+            if (!input || !input.value) return;
+            const chars = Array.from(input.value);
+            chars.pop();
+            input.value = chars.join("");
+            actualizarContadorManual();
+        }
+
+        function limpiarManualNick() {
+            const input = document.getElementById("inputNickManual");
+            if (input) input.value = "";
+            actualizarContadorManual();
+        }
+
+        function copiarNickManual() {
+            const input = document.getElementById("inputNickManual");
+            if (!input || !input.value.trim()) {
+                mostrarToastNickCODM("ESCRIBE UN NOMBRE PRIMERO");
+                return;
+            }
+            copiarTextoNickCODM(input.value, document.getElementById("btnCopiarManualCODM"));
+        }
+
+        function copiarTextoNickCODM(texto, boton) {
+            const finalizar = () => {
+                mostrarToastNickCODM(`¡COPIADO: ${texto}!`);
+                if (boton) {
+                    const original = boton.innerHTML;
+                    if (boton.classList.contains("codm-btn-yellow")) {
+                        boton.textContent = "¡COPIADO!";
+                    } else {
+                        boton.innerHTML = "<span>¡LISTO!</span>";
+                        boton.style.borderColor = "#F8D027";
+                        boton.style.color = "#F8D027";
+                    }
+                    setTimeout(() => {
+                        boton.innerHTML = original;
+                        boton.style.borderColor = "";
+                        boton.style.color = "";
+                    }, 900);
+                }
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto).then(finalizar).catch(() => {
+                    copiarFallbackNick(texto);
+                    finalizar();
+                });
+            } else {
+                copiarFallbackNick(texto);
+                finalizar();
+            }
+        }
+
+        function copiarFallbackNick(texto) {
+            const area = document.createElement("textarea");
+            area.value = texto;
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            document.body.removeChild(area);
+        }
+
+        function mostrarToastNickCODM(mensaje) {
+            const toast = document.getElementById("toastNickCODM");
+            if (!toast) return;
+            toast.textContent = mensaje;
+            toast.classList.remove("opacity-0");
+            toast.classList.add("opacity-100");
+            clearTimeout(timerToastNick);
+            timerToastNick = setTimeout(() => {
+                toast.classList.remove("opacity-100");
+                toast.classList.add("opacity-0");
+            }, 1800);
+        }
+
+        function compartirGeneradorClan() {
+            const url = window.location.origin;
+            const texto = `🔥 Arma tu nombre táctico para COD Mobile con símbolos verificados y espacio invisible aquí: ${url}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank");
+        }
+
+        function irATiendaDesdeNombres() {
+            if (typeof changeView === "function") changeView("home");
+            setTimeout(() => {
+                const tienda = document.getElementById("store-section");
+                if (tienda) tienda.scrollIntoView({ behavior: "smooth" });
+            }, 150);
+        }
+
+        function iniciarGeneradorNombresCODM() {
+            renderizarEstilosNick();
+            renderizarTecladoManual();
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", iniciarGeneradorNombresCODM);
+        } else {
+            iniciarGeneradorNombresCODM();
+        }
+    </script>
+              
         
                 
 </body>
