@@ -33,55 +33,6 @@
     <!-- 4. ESTILOS CSS PERSONALIZADOS (RECUPERANDO GLOWS) -->
     <style>
      html, body { background-color: #050505; color: #e5e5e5; font-family: 'Rajdhani', 'Noto Sans', 'Noto Sans Arabic', sans-serif; overflow-x: hidden; }
-
-        .font-impact-cod {
-  font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
-  letter-spacing: 0.02em;
-}
-
-.title-metal-sweep {
-  position: relative;
-  display: inline-block;
-  color: transparent;
-  background-image:
-    linear-gradient(
-      115deg,
-      rgba(255, 255, 255, 0.92) 0%,
-      rgba(255, 244, 232, 0.96) 38%,
-      rgba(255, 255, 255, 1) 47%,
-      rgba(255, 190, 120, 0.98) 50%,
-      rgba(255, 255, 255, 1) 53%,
-      rgba(255, 140, 0, 0.88) 78%,
-      rgba(255, 255, 255, 0.92) 100%
-    );
-  background-size: 260% 100%;
-  background-position: 120% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 18px rgba(255, 120, 0, 0.28));
-  animation: metal-diagonal-sweep 6.5s ease-in-out infinite;
-}
-
-@keyframes metal-diagonal-sweep {
-  0% {
-    background-position: 130% 0;
-  }
-  55% {
-    background-position: -30% 0;
-  }
-  100% {
-    background-position: -30% 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .title-metal-sweep {
-    animation: none;
-    background-position: 50% 0;
-  }
-}
-        
       .bg-grid { 
         background-size: 40px 40px; 
         background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), 
@@ -188,21 +139,12 @@
                   <span class="text-2xl md:text-4xl text-gray-400 tracking-widest uppercase mx-2">mobile</span>
                   <span class="text-6xl md:text-8xl bg-gradient-to-r from-cod-orange to-vzla-red bg-clip-text text-transparent">VZLA</span>
                 </div>
-            <header class="w-full relative pt-16 pb-10 px-4 overflow-hidden bg-cod-black border-b border-cod-border">
-  <div class="absolute inset-0 bg-grid opacity-50 pointer-events-none"></div>
-
-  <!-- Degradado naranja ligero detrás del título -->
-  <div
-    class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(92vw,760px)] h-40 rounded-full blur-3xl opacity-35"
-    style="background: radial-gradient(ellipse at center, rgba(255, 122, 0, 0.55) 0%, rgba(239, 51, 64, 0.18) 52%, transparent 75%);"
-  ></div>
-
-  <div class="max-w-5xl mx-auto relative z-10 flex flex-col items-center justify-center">
-    <h1 class="font-impact-cod text-5xl sm:text-7xl md:text-8xl uppercase leading-none text-center select-none">
-      <span class="title-metal-sweep">T.CODmobileVZLA</span>
-    </h1>
-  </div>
-</header>
+                 </h1>
+            <p class="mt-6 text-gray-400 font-tech text-lg md:text-xl tracking-[0.3em] uppercase text-center">
+              Torneos <span class="text-cod-yellow">•</span> Sorteos <span class="text-cod-yellow">•</span> Comunidad
+            </p>
+          </div>
+        </header>
 
         <main class="container mx-auto px-4 py-12 relative z-10">
             <!-- Efecto Scanline fondo -->
