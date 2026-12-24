@@ -12,7 +12,8 @@
     <!-- 2. FUENTES -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans:wght@500;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     
     <!-- 3. CONFIGURACIÓN COLORES -->
     <script>
@@ -23,7 +24,8 @@
               cod: { yellow: '#FFD700', gold: '#E5C100', orange: '#FF8C00', black: '#050505', panel: '#111111', border: '#333333' },
               vzla: { yellow: '#FCE300', blue: '#003DA5', red: '#EF3340' }
             },
-            fontFamily: { military: ['"Black Ops One"', 'cursive'], tech: ['"Rajdhani"', 'sans-serif'] }
+                        fontFamily: { military: ['"Black Ops One"', 'cursive'], tech: ['"Rajdhani"', '"Noto Sans"', '"Noto Sans Arabic"', 'sans-serif'] }
+
           }
         }
       }
@@ -31,7 +33,8 @@
 
     <!-- 4. ESTILOS CSS PERSONALIZADOS (RECUPERANDO GLOWS) -->
     <style>
-      html, body { background-color: #050505; color: #e5e5e5; font-family: 'Rajdhani', sans-serif; overflow-x: hidden; }
+     html, body { background-color: #050505; color: #e5e5e5; font-family: 'Rajdhani', 'Noto Sans', 'Noto Sans Arabic', sans-serif; overflow-x: hidden; }
+
       .bg-grid { 
         background-size: 40px 40px; 
         background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), 
@@ -1658,12 +1661,13 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-1.5 mb-4">
+                       <div class="flex flex-wrap items-center gap-1.5 mb-4">
                             <button type="button" onclick="filtrarEstilosNick('todos', this)" class="filtro-nick-btn px-2.5 py-1 text-[11px] font-tech font-bold uppercase tracking-wider bg-[#e8f0f6] text-[#1a2026] border border-white cursor-pointer">Todos</button>
-                            <button type="button" onclick="filtrarEstilosNick('tryhard', this)" class="filtro-nick-btn px-2.5 py-1 text-[11px] font-tech font-bold uppercase tracking-wider bg-[#37414c] text-gray-200 border border-white/15 hover:border-white/40 cursor-pointer">Tryhard</button>
+                            <button type="button" onclick="filtrarEstilosNick('tryhard', this)" class="filtro-nick-btn px-2.5 py-1 text-[11px] font-tech font-bold uppercase tracking-wider bg-[#37414c] text-gray-200 border border-white/15 hover:border-white/40 cursor-pointer">Pro</button>
                             <button type="button" onclick="filtrarEstilosNick('marcos', this)" class="filtro-nick-btn px-2.5 py-1 text-[11px] font-tech font-bold uppercase tracking-wider bg-[#37414c] text-gray-200 border border-white/15 hover:border-white/40 cursor-pointer">Con Marcos</button>
-                            <button type="button" onclick="filtrarEstilosNick('letras', this)" class="filtro-nick-btn px-2.5 py-1 text-[11px] font-tech font-bold uppercase tracking-wider bg-[#37414c] text-gray-200 border border-white/15 hover:border-white/40 cursor-pointer">Letras Pro</button>
+                            <button type="button" onclick="filtrarEstilosNick('letras', this)" class="filtro-nick-btn px-2.5 py-1 text-[11px] font-tech font-bold uppercase tracking-wider bg-[#37414c] text-gray-200 border border-white/15 hover:border-white/40 cursor-pointer">Tryhard</button>
                         </div>
+
 
                         <div class="grid grid-cols-2 gap-3">
                             <button type="button" onclick="limpiarCamposNick()"
@@ -1773,10 +1777,11 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
 
                 <!-- PIE DE VENTANA -->
                 <div class="bg-[#1b2229] border-t border-white/15 px-3 md:px-5 py-3.5">
-                    <p class="text-[11px] md:text-xs font-tech text-gray-300 mb-3 flex items-center gap-2">
+                        <p class="text-[11px] md:text-xs font-tech text-gray-300 mb-3 flex items-center gap-2">
                         <span class="inline-block w-2 h-2 bg-[#F8D027] shrink-0"></span>
-                        <span>Tip: puedes comprar la <strong>Tarjeta de Cambio de Nombre</strong> en la tienda del juego usando 1.000 Créditos (C).</span>
+                        <span>Cada <strong>Tarjeta de Cambio de Nombre</strong> cuesta <strong>200 CP</strong>.</span>
                     </p>
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <button type="button" onclick="compartirGeneradorClan()"
                             class="codm-btn-silver py-2.5 px-4 font-tech font-bold text-xs md:text-sm uppercase tracking-widest cursor-pointer active:scale-95 transition-transform">
@@ -2525,42 +2530,45 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
             w: "ฬ", W: "Ш", x: "×", X: "メ", y: "ƴ", Y: "¥", z: "ƶ", Z: "ɀ"
         };
 
-        // 1. Símbolos raros y decorativos primero (verificados en CODM)
+                // 1. Símbolos raros y decorativos primero (verificados en CODM)
         const SIMBOLOS_RAROS_CODM = [
             "亗", "乄", "丨", "・", "۞", "۝", "۝҉", "ৡึ", "ॐ", "๛",
-            "¶", "¤", "¬", "°", "¹", "³", "~", "^", "|", "•", "_",
-            "剣", "刀", "女", "蛇", "火", "木", "人", "仒", "及", "艾",
-            "シ", "ツ", "ゝ", "모", "এ", "ঐ", "ঞ", "ৎ", "۶", "ڪ", "گ",
+            "๏", "꙳", "¶", "¤", "¬", "°", "¹", "³", "~", "^", "|", "•", "_",
+            "剣", "刀", "女", "蛇", "火", "木", "人", "小", "仒", "及", "艾",
+            "シ", "ツ", "ゝ", "모", "এ", "ঐ", "ঐু", "ঞ", "ৎ", "۶", "ڪ", "گ",
             "×", "乂", "メ", "★", "✦", "❖", "†"
         ];
 
-        // 2. Variantes de letras agrupadas en orden alfabético (A - Z)
+        // 2. Variantes de letras agrupadas en orden alfabético (A - Z) + efecto ҉
         const LETRAS_VARIANTES_CODM = [
-            { letra: "A", items: ["Ⱥ", "Ʌ", "Ѧ", "ƛ", "Æ", "æ", "Â", "â", "å", "ã", "ą", "ꫝ", "@"] },
-            { letra: "B", items: ["ß", "ẞ", "Ƅ", "В", "乃"] },
-            { letra: "C", items: ["Ç", "č", "©"] },
-            { letra: "D", items: ["Đ", "Ɗ", "Д"] },
-            { letra: "E", items: ["Ë", "è", "ë", "ē", "ę", "э", "モ", "乇"] },
-            { letra: "F", items: ["Ƒ", "ƒ", "ғ"] },
-            { letra: "G", items: ["Ġ"] },
-            { letra: "H", items: ["Ӈ", "ӈ", "ん"] },
-            { letra: "I", items: ["İ", "Ī", "Į", "Ḯ", "î", "ï", "į", "أ"] },
-            { letra: "K", items: ["Ӄ", "ӄ"] },
-            { letra: "L", items: ["Ł"] },
-            { letra: "M", items: ["Ӎ"] },
-            { letra: "N", items: ["Ɲ", "Ń", "Ň", "ņ", "ŋ", "И", "и", "ꫜ"] },
-            { letra: "O", items: ["Ø", "ø", "Ó", "Ô", "ö"] },
-            { letra: "P", items: ["ア"] },
-            { letra: "R", items: ["Ř", "Ɍ", "Ʀ", "ŕ", "ř", "я"] },
-            { letra: "S", items: ["§", "Ƨ", "Ʃ", "ち"] },
-            { letra: "T", items: ["Ƭ"] },
-            { letra: "U", items: ["Ü", "ü", "Ū"] },
-            { letra: "V", items: ["ꪜ"] },
-            { letra: "W", items: ["ฬ", "Ш"] },
-            { letra: "X", items: ["×", "メ", "乂"] },
-            { letra: "Y", items: ["¥", "ƴ"] },
-            { letra: "Z", items: ["ƶ", "ɀ"] }
+            { letra: "A", items: ["A\u0489", "a\u0489", "Ⱥ", "Ʌ", "Ѧ", "ƛ", "Æ", "æ", "Å", "Â", "â", "å", "ã", "ą", "ꫝ", "@"] },
+            { letra: "B", items: ["B\u0489", "b\u0489", "Ɓ", "ß", "ẞ", "Ƅ", "В", "乃"] },
+            { letra: "C", items: ["C\u0489", "c\u0489", "Ç", "č", "©"] },
+            { letra: "D", items: ["D\u0489", "d\u0489", "Đ", "Ɗ", "Д"] },
+            { letra: "E", items: ["E\u0489", "e\u0489", "Ƹ", "Ë", "è", "ë", "ē", "ę", "э", "モ", "乇"] },
+            { letra: "F", items: ["F\u0489", "f\u0489", "Ƒ", "ƒ", "ғ"] },
+            { letra: "G", items: ["G\u0489", "g\u0489", "Ġ"] },
+            { letra: "H", items: ["H\u0489", "h\u0489", "Ӈ", "ӈ", "ん"] },
+            { letra: "I", items: ["I\u0489", "i\u0489", "Ɩ", "İ", "Ī", "Į", "Ḯ", "î", "ï", "į", "أ"] },
+            { letra: "J", items: ["J\u0489", "j\u0489"] },
+            { letra: "K", items: ["K\u0489", "k\u0489", "Ӄ", "ӄ"] },
+            { letra: "L", items: ["L\u0489", "l\u0489", "Ł"] },
+            { letra: "M", items: ["M\u0489", "m\u0489", "Ӎ"] },
+            { letra: "N", items: ["N\u0489", "n\u0489", "Ɲ", "Ń", "Ň", "ņ", "ŋ", "И", "и", "ꫜ"] },
+            { letra: "O", items: ["O\u0489", "o\u0489", "Œ", "Ø", "ø", "Ó", "Ô", "ö"] },
+            { letra: "P", items: ["P\u0489", "p\u0489", "ア"] },
+            { letra: "Q", items: ["Q\u0489", "q\u0489"] },
+            { letra: "R", items: ["R\u0489", "r\u0489", "Ř", "Ɍ", "Ʀ", "ŕ", "ř", "я"] },
+            { letra: "S", items: ["S\u0489", "s\u0489", "§", "Ƨ", "Ʃ", "ち"] },
+            { letra: "T", items: ["T\u0489", "t\u0489", "Ƭ"] },
+            { letra: "U", items: ["U\u0489", "u\u0489", "Ü", "ü", "Ū"] },
+            { letra: "V", items: ["V\u0489", "v\u0489", "Ɣ", "ꪜ"] },
+            { letra: "W", items: ["W\u0489", "w\u0489", "ฬ", "Ш"] },
+            { letra: "X", items: ["X\u0489", "x\u0489", "×", "メ", "乂"] },
+            { letra: "Y", items: ["Y\u0489", "y\u0489", "Ÿ", "¥", "ƴ"] },
+            { letra: "Z", items: ["Z\u0489", "z\u0489", "ƶ", "ɀ"] }
         ];
+
 
         const NOMBRES_ALEATORIOS_CODM = [
             "Ghost", "Viper", "Kratos", "Shadow", "Reaper", "Phantom",
@@ -2615,25 +2623,24 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
             renderizarEstilosNick();
         }
 
-        function construirCatalogoNicks(base, tag) {
+                function construirCatalogoNicks(base, tag) {
             const pro = convertirTextoProCODM(base);
             const mayus = base.toUpperCase();
             const prefijo = tag ? `${tag}` : "";
 
             return [
-                { cat: "tryhard", tag: "TRYHARD", nick: prefijo ? `${prefijo}乄${base}` : `亗${base}亗` },
-                { cat: "tryhard", tag: "TRYHARD", nick: prefijo ? `${prefijo}丨${base}` : `${base}×GØD` },
-                { cat: "tryhard", tag: "TRYHARD", nick: prefijo ? `${prefijo}・${base}` : `メ${base}メ` },
-                { cat: "tryhard", tag: "TRYHARD", nick: prefijo ? `${prefijo}ㅤ${base}` : `${base}シ` },
-                { cat: "tryhard", tag: "TRYHARD", nick: prefijo ? `${prefijo}乂${base}` : `ア¹丨${base}` },
+                { cat: "tryhard", tag: "PRO", nick: prefijo ? `${prefijo}乄${base}` : `亗${base}亗` },
+                { cat: "tryhard", tag: "PRO", nick: prefijo ? `${prefijo}・${base}` : `メ${base}メ` },
+                { cat: "tryhard", tag: "PRO", nick: prefijo ? `${prefijo}ㅤ${base}` : `${base}シ` },
+                { cat: "tryhard", tag: "PRO", nick: prefijo ? `${prefijo}乂${base}` : `ア¹丨${base}` },
                 { cat: "marcos", tag: "MARCO", nick: prefijo ? `亗${prefijo}丨${base}` : `۞${base}۞` },
                 { cat: "marcos", tag: "MARCO", nick: prefijo ? `۝${prefijo}・${base}۝` : `۝${base}۝` },
                 { cat: "marcos", tag: "MARCO", nick: prefijo ? `¶${prefijo}_${base}¶` : `¶${base}¶` },
                 { cat: "marcos", tag: "MARCO", nick: prefijo ? `『${prefijo}』${base}` : `『${base}』` },
-                { cat: "letras", tag: "LETRAS PRO", nick: prefijo ? `${prefijo}乄${pro}` : `亗${pro}亗` },
-                { cat: "letras", tag: "LETRAS PRO", nick: prefijo ? `${prefijo}丨${pro}` : `§亗丨${pro}` },
-                { cat: "letras", tag: "LETRAS PRO", nick: prefijo ? `${prefijo}・${pro}` : `ৡึ${pro}亗` },
-                { cat: "letras", tag: "LETRAS PRO", nick: prefijo ? `${prefijo}剣${mayus}` : `剣${pro}シ` }
+                { cat: "letras", tag: "TRYHARD", nick: prefijo ? `${prefijo}乄${pro}` : `亗${pro}亗` },
+                { cat: "letras", tag: "TRYHARD", nick: prefijo ? `${prefijo}丨${pro}` : `§亗丨${pro}` },
+                { cat: "letras", tag: "TRYHARD", nick: prefijo ? `${prefijo}・${pro}` : `ৡึ${pro}亗` },
+                { cat: "letras", tag: "TRYHARD", nick: prefijo ? `${prefijo}剣${mayus}` : `剣${pro}シ` }
             ];
         }
 
