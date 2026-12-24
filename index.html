@@ -89,18 +89,24 @@
             <button onclick="changeView('merch')" class="text-2xl md:text-3xl text-white hover:text-green-400 transition-all cursor-pointer flex items-center justify-center gap-2">
                 <span class="w-2 h-2 bg-green-500 rotate-45"></span> TIENDA DE MERCANCÍA
             </button>
+
+          <!-- 4. NOMBRES TÁCTICOS -->
+            <button onclick="changeView('names')" class="text-2xl md:text-3xl text-white hover:text-[#F8D027] transition-all cursor-pointer flex items-center justify-center gap-2">
+                <span class="w-2 h-2 bg-[#F8D027] rotate-45"></span> NOMBRES TÁCTICOS
+            </button>
             
-            <!-- 4. CLASES & HUD -->
+            
+            <!-- 5. CLASES & HUD -->
             <button onclick="changeView('databank')" class="text-2xl md:text-3xl text-white hover:text-cod-orange transition-all cursor-pointer flex items-center justify-center gap-2">
                 <span class="w-2 h-2 bg-cod-orange rotate-45"></span> CLASES & HUD
             </button>
 
-            <!-- 5. COMPRA Y VENTA DE CUENTAS -->
+            <!-- 6. COMPRA Y VENTA DE CUENTAS -->
             <button onclick="changeView('accounts')" class="text-2xl md:text-3xl text-white hover:text-blue-400 transition-all cursor-pointer flex items-center justify-center gap-2">
                 <span class="w-2 h-2 bg-blue-500 rotate-45"></span> COMPRA Y VENTA
             </button>
 
-            <!-- 6. HALL DE LA FAMA -->
+            <!-- 7. HALL DE LA FAMA -->
             <button onclick="changeView('hall')" class="text-2xl md:text-3xl text-white hover:text-red-500 transition-all cursor-pointer flex items-center justify-center gap-2">
                 <span class="w-2 h-2 bg-red-500 rotate-45"></span> HALL DE LA FAMA
             </button>
@@ -1492,6 +1498,312 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
             </div>
         </div>
     </div>
+
+        <!-- ============================================================== -->
+    <!-- ESTILOS TEMÁTICA INTERFAZ OFICIAL COD MOBILE (NOMBRES)         -->
+    <!-- ============================================================== -->
+    <style>
+        .codm-ui-bg {
+            background: radial-gradient(circle at 80% 10%, #3d4d59 0%, #242e38 48%, #161d24 100%);
+        }
+        .codm-window {
+            background: linear-gradient(180deg, #2d3640 0%, #222931 100%);
+            border: 1px solid rgba(196, 212, 224, 0.4);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+        .codm-topbar {
+            background: linear-gradient(112deg, #222830 0%, #222830 62%, #9aa8b3 62.4%, #82919c 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .codm-tab-btn {
+            background: linear-gradient(180deg, #55616d 0%, #434d57 100%);
+            color: #eaf0f5;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .codm-tab-btn.codm-tab-active {
+            background: linear-gradient(180deg, #f5f9fc 0%, #cfd9e2 100%);
+            color: #1c2228;
+            border-bottom: 3px solid #F8D027;
+            box-shadow: 0 3px 12px rgba(248, 208, 39, 0.2);
+        }
+        .codm-btn-yellow {
+            background: linear-gradient(180deg, #ffec52 0%, #f8cc24 55%, #e5b312 100%);
+            color: #191d21;
+            border: 1px solid #fff7b2;
+            box-shadow: 0 0 0 2px #242c34, 0 0 0 3px rgba(248, 208, 39, 0.55);
+        }
+        .codm-btn-yellow:hover {
+            filter: brightness(1.06);
+        }
+        .codm-btn-silver {
+            background: linear-gradient(180deg, #f0f8fc 0%, #cfe0ec 55%, #b4cad9 100%);
+            color: #192128;
+            border: 1px solid #ffffff;
+            box-shadow: 0 0 0 2px #242c34, 0 0 0 3px rgba(207, 224, 236, 0.45);
+        }
+        .codm-btn-silver:hover {
+            filter: brightness(1.05);
+        }
+        .codm-friend-row {
+            background: linear-gradient(90deg, rgba(52, 62, 73, 0.92) 0%, rgba(41, 49, 58, 0.9) 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .codm-icon-square {
+            background: rgba(25, 31, 38, 0.85);
+            border: 1px solid rgba(200, 214, 226, 0.35);
+            color: #e6eef5;
+        }
+        .codm-icon-square:hover {
+            border-color: #F8D027;
+            color: #F8D027;
+        }
+        .codm-input-box {
+            background: #46505b;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+        .codm-input-box:focus {
+            outline: none;
+            border-color: #F8D027;
+            background: #4f5a66;
+        }
+    </style>
+
+    <!-- ============================================================== -->
+    <!-- VISTA OCULTA: GENERADOR DE NOMBRES TÁCTICOS (ESTILO CODM UI)   -->
+    <!-- ============================================================== -->
+    <div id="view-names" class="hidden fixed inset-0 z-[60] codm-ui-bg overflow-y-auto pt-20 pb-20">
+        <div class="max-w-3xl mx-auto px-3 md:px-5">
+
+            <!-- Barra Superior estilo "AMIGOS" (Flecha amarilla + Título) -->
+            <div class="flex items-center justify-between mb-4">
+                <button type="button" onclick="changeView('home')" class="flex items-center gap-2.5 group cursor-pointer active:scale-95 transition-transform">
+                    <span class="w-8 h-8 flex items-center justify-center border border-[#F8D027]/70 bg-[#1c232b]/80 text-[#F8D027] group-hover:bg-[#F8D027] group-hover:text-black transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M15.5 5l-7 7 7 7V5z"/></svg>
+                    </span>
+                    <div class="text-left">
+                        <span class="block text-lg md:text-xl font-tech font-bold text-white uppercase tracking-widest leading-none border-b border-white/40 pb-0.5">
+                            NOMBRES TÁCTICOS
+                        </span>
+                    </div>
+                </button>
+                <span class="text-[11px] font-tech text-gray-300/80 uppercase tracking-[0.2em] hidden sm:inline">
+                    LÍMITE CODM: 14 CARACTERES
+                </span>
+            </div>
+
+            <!-- VENTANA PRINCIPAL ESTILO "CAMBIAR NOMBRE" -->
+            <div class="codm-window relative overflow-hidden">
+
+                <!-- Encabezado metálico biselado -->
+                <div class="codm-topbar px-4 py-2.5 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-base md:text-lg font-tech font-bold text-white uppercase tracking-wider leading-tight">
+                            Cambiar nombre táctico
+                        </h2>
+                        <p class="text-[10px] font-tech text-gray-300/80 uppercase tracking-[0.22em]">
+                            CALL OF DUTY MOBILE • SÍMBOLOS VERIFICADOS
+                        </p>
+                    </div>
+                    <button type="button" onclick="changeView('home')" title="Cerrar"
+                        class="w-7 h-7 bg-[#1d232a]/90 border border-white/30 hover:border-[#F8D027] text-gray-200 hover:text-[#F8D027] flex items-center justify-center cursor-pointer transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <!-- PESTAÑAS PRINCIPALES -->
+                <div class="px-3 md:px-5 pt-3 border-b border-white/15">
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button id="tabBtnEstilos" type="button" onclick="cambiarTabNombres('estilos')"
+                            class="codm-tab-btn codm-tab-active py-2.5 px-3 font-tech font-bold text-xs md:text-sm uppercase tracking-wider cursor-pointer transition-all">
+                            ESTILOS LISTOS
+                        </button>
+                        <button id="tabBtnManual" type="button" onclick="cambiarTabNombres('manual')"
+                            class="codm-tab-btn py-2.5 px-3 font-tech font-bold text-xs md:text-sm uppercase tracking-wider cursor-pointer transition-all">
+                            ARMADOR MANUAL
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 1: ESTILOS LISTOS (AUTOMÁTICO) -->
+                <div id="panelNombresEstilos" class="p-3 md:p-5">
+
+                    <div class="bg-[#1e242b] border border-white/15 p-3.5 md:p-4 mb-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+                            <div class="sm:col-span-2">
+                                <label for="inputNickBase" class="block text-[11px] font-tech text-gray-300 uppercase tracking-widest mb-1">
+                                    Tu Nombre / Apodo
+                                </label>
+                                <div class="relative flex items-center">
+                                    <span class="absolute left-3 text-gray-200 pointer-events-none">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                    </span>
+                                    <input id="inputNickBase" type="text" maxlength="14" placeholder="Escribe tu nombre (ej. Ghost)"
+                                        oninput="renderizarEstilosNick()"
+                                        class="codm-input-box w-full pl-9 pr-14 py-2.5 font-tech font-bold text-base tracking-wide placeholder:text-gray-300/60 placeholder:font-normal">
+                                    <span id="contadorBaseNick" class="absolute right-2.5 text-xs font-tech font-bold text-[#F8D027]">0/14</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="inputClanTag" class="block text-[11px] font-tech text-gray-300 uppercase tracking-widest mb-1">
+                                    Tag Clan (Opcional)
+                                </label>
+                                <input id="inputClanTag" type="text" maxlength="4" placeholder="Ej. Rz"
+                                    oninput="renderizarEstilosNick()"
+                                    class="codm-input-box w-full px-3 py-2.5 font-tech font-bold text-base uppercase tracking-wider placeholder:text-gray-300/60 placeholder:font-normal">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-1.5 mb-4">
+                            <button type="button" onclick="filtrarEstilosNick('todos', this)" class="filtro-nick-btn px-2.5 py-1 text-[11px] font-tech font-bold uppercase tracking-wider bg-[#e8f0f6] text-[#1a2026] border border-white cursor-pointer">Todos</button>
+                            <button type="button" onclick="filtrarEstilosNick('tryhard', this)" class="filtro-nick-btn px-2.5 py-1 text-[11px] font-tech font-bold uppercase tracking-wider bg-[#37414c] text-gray-200 border border-white/15 hover:border-white/40 cursor-pointer">Tryhard</button>
+                            <button type="button" onclick="filtrarEstilosNick('marcos', this)" class="filtro-nick-btn px-2.5 py-1 text-[11px] font-tech font-bold uppercase tracking-wider bg-[#37414c] text-gray-200 border border-white/15 hover:border-white/40 cursor-pointer">Con Marcos</button>
+                            <button type="button" onclick="filtrarEstilosNick('letras', this)" class="filtro-nick-btn px-2.5 py-1 text-[11px] font-tech font-bold uppercase tracking-wider bg-[#37414c] text-gray-200 border border-white/15 hover:border-white/40 cursor-pointer">Letras Pro</button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" onclick="limpiarCamposNick()"
+                                class="codm-btn-silver py-2.5 px-4 font-tech font-bold text-sm uppercase tracking-widest cursor-pointer active:scale-95 transition-transform">
+                                LIMPIAR
+                            </button>
+                            <button type="button" onclick="generarNickAleatorio()"
+                                class="codm-btn-yellow py-2.5 px-4 font-tech font-bold text-sm uppercase tracking-widest cursor-pointer active:scale-95 transition-transform">
+                                NOMBRE AL AZAR
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between mb-2 px-1">
+                        <span class="text-xs font-tech font-bold text-gray-300 uppercase tracking-widest">
+                            Vista previa en partida
+                        </span>
+                        <span class="text-[11px] font-tech text-gray-400">
+                            Toca <strong class="text-white">Copiar</strong> o el lápiz para editar
+                        </span>
+                    </div>
+
+                    <div id="listaEstilosNick" class="space-y-1.5">
+                        <!-- Filas generadas dinámicamente por JS -->
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 2: ARMADOR MANUAL (TECLADO ORGANIZADO) -->
+                <div id="panelNombresManual" class="hidden p-3 md:p-5">
+
+                    <div class="bg-[#1e242b] border border-white/15 p-4 mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-tech text-gray-300 uppercase tracking-widest">Constructor libre</span>
+                            <span id="contadorManualNick" class="text-xs font-tech font-bold px-2 py-0.5 bg-[#2d3640] border border-white/15 text-[#F8D027]">0 / 14</span>
+                        </div>
+
+                        <div class="relative flex items-center mb-3">
+                            <span class="absolute left-3 text-gray-200 pointer-events-none">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            </span>
+                            <input id="inputNickManual" type="text" placeholder="Arma tu nombre aquí..."
+                                oninput="actualizarContadorManual()"
+                                class="codm-input-box w-full pl-9 pr-3 py-3 font-tech font-bold text-lg tracking-wide placeholder:text-gray-300/60 placeholder:font-normal">
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+                            <button type="button" onclick="insertarSimboloManual('ㅤ')"
+                                class="codm-icon-square py-2 px-2 text-xs font-tech font-bold uppercase tracking-wider cursor-pointer active:scale-95">
+                                + Espacio Invisible
+                            </button>
+                            <button type="button" onclick="convertirManualALetrasPro()"
+                                class="codm-icon-square py-2 px-2 text-xs font-tech font-bold uppercase tracking-wider cursor-pointer active:scale-95">
+                                A → Ⱥ Letras Pro
+                            </button>
+                            <button type="button" onclick="deshacerManualNick()"
+                                class="codm-icon-square py-2 px-2 text-xs font-tech font-bold uppercase tracking-wider cursor-pointer active:scale-95">
+                                ⌫ Borrar último
+                            </button>
+                            <button type="button" onclick="limpiarManualNick()"
+                                class="codm-icon-square py-2 px-2 text-xs font-tech font-bold uppercase tracking-wider cursor-pointer active:scale-95">
+                                Vaciar todo
+                            </button>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-[11px] font-tech text-gray-300 uppercase tracking-widest">
+                                    Teclado verificado CODM (toca para insertar)
+                                </span>
+                                <div class="flex items-center gap-1">
+                                    <button type="button" onclick="filtrarTecladoManual('todo', this)" class="filtro-teclado-btn px-2 py-0.5 text-[10px] font-tech font-bold uppercase tracking-wider bg-[#e8f0f6] text-[#1a2026] border border-white cursor-pointer">Todo</button>
+                                    <button type="button" onclick="filtrarTecladoManual('simbolos', this)" class="filtro-teclado-btn px-2 py-0.5 text-[10px] font-tech font-bold uppercase tracking-wider bg-[#37414c] text-gray-200 border border-white/15 cursor-pointer">Símbolos</button>
+                                    <button type="button" onclick="filtrarTecladoManual('letras', this)" class="filtro-teclado-btn px-2 py-0.5 text-[10px] font-tech font-bold uppercase tracking-wider bg-[#37414c] text-gray-200 border border-white/15 cursor-pointer">Letras A-Z</button>
+                                </div>
+                            </div>
+                            <div id="tecladoManualCODM" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                                <!-- Renderizado automático desde JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <span class="block text-[11px] font-tech text-gray-400 uppercase tracking-widest mb-1.5">
+                                Envolver nombre con marco
+                            </span>
+                            <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                                <button type="button" onclick="envolverConMarcoManual('亗', '亗')" class="codm-icon-square py-2 text-xs font-bold cursor-pointer active:scale-90">亗 x 亗</button>
+                                <button type="button" onclick="envolverConMarcoManual('۞', '۞')" class="codm-icon-square py-2 text-xs font-bold cursor-pointer active:scale-90">۞ x ۞</button>
+                                <button type="button" onclick="envolverConMarcoManual('۝', '۝')" class="codm-icon-square py-2 text-xs font-bold cursor-pointer active:scale-90">۝ x ۝</button>
+                                <button type="button" onclick="envolverConMarcoManual('¶', '¶')" class="codm-icon-square py-2 text-xs font-bold cursor-pointer active:scale-90">¶ x ¶</button>
+                                <button type="button" onclick="envolverConMarcoManual('『', '』')" class="codm-icon-square py-2 text-xs font-bold cursor-pointer active:scale-90">『 x 』</button>
+                                <button type="button" onclick="envolverConMarcoManual('【', '】')" class="codm-icon-square py-2 text-xs font-bold cursor-pointer active:scale-90">【 x 】</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-white/10">
+                            <button type="button" onclick="cambiarTabNombres('estilos')"
+                                class="codm-btn-silver py-3 px-4 font-tech font-bold text-sm uppercase tracking-widest cursor-pointer active:scale-95 transition-transform">
+                                VER ESTILOS
+                            </button>
+                            <button id="btnCopiarManualCODM" type="button" onclick="copiarNickManual()"
+                                class="codm-btn-yellow py-3 px-4 font-tech font-bold text-sm uppercase tracking-widest cursor-pointer active:scale-95 transition-transform">
+                                COPIAR NOMBRE
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PIE DE VENTANA -->
+                <div class="bg-[#1b2229] border-t border-white/15 px-3 md:px-5 py-3.5">
+                    <p class="text-[11px] md:text-xs font-tech text-gray-300 mb-3 flex items-center gap-2">
+                        <span class="inline-block w-2 h-2 bg-[#F8D027] shrink-0"></span>
+                        <span>Tip: puedes comprar la <strong>Tarjeta de Cambio de Nombre</strong> en la tienda del juego usando 1.000 Créditos (C).</span>
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="compartirGeneradorClan()"
+                            class="codm-btn-silver py-2.5 px-4 font-tech font-bold text-xs md:text-sm uppercase tracking-widest cursor-pointer active:scale-95 transition-transform">
+                            COMPARTIR CON MI CLAN
+                        </button>
+                        <button type="button" onclick="irATiendaDesdeNombres()"
+                            class="codm-btn-yellow py-2.5 px-4 font-tech font-bold text-xs md:text-sm uppercase tracking-widest cursor-pointer active:scale-95 transition-transform">
+                            VER PRECIOS DE CP
+                        </button>
+                        </div>
+                </div>
+
+                <!-- Franja inferior decorativa estilo CODM -->
+                <div class="h-1.5 bg-[#232b33] flex items-center justify-end gap-1.5 px-3">
+                    <span class="w-4 h-0.5 bg-gray-400"></span>
+                    <span class="w-4 h-0.5 bg-[#F8D027]"></span>
+                    <span class="w-4 h-0.5 bg-[#F8D027]"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast flotante estilo CODM -->
+        <div id="toastNickCODM" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[75] px-5 py-2.5 bg-[#1b2229]/95 border border-[#F8D027] text-[#F8D027] font-tech font-bold text-xs md:text-sm uppercase tracking-widest shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200">
+            ¡NOMBRE COPIADO!
+        </div>
+    </div>
+                 
     
     <!-- === FOOTER REPARADO: REDES, BRILLO Y TEXTO VISIBLE === -->
     <footer class="relative z-10 bg-[#020202] pt-16 pb-24 border-t border-white/10 overflow-hidden">
@@ -1764,7 +2076,7 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
                 merch: document.getElementById('view-merch'),
                 tiktok: document.getElementById('view-tiktok'),
                 names: document.getElementById('view-names')
-            };
+        
                             
             };
             Object.values(views).forEach(v => { if(v) v.classList.add('hidden'); });
