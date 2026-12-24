@@ -79,23 +79,28 @@
             <button onclick="changeView('home')" class="text-2xl md:text-3xl text-white hover:text-cod-gold transition-all cursor-pointer">
                 INICIO
             </button>
+
+            <!-- 2. MONEDAS TIKTOK -->
+            <button onclick="changeView('tiktok')" class="text-2xl md:text-3xl text-white hover:text-[#FE2C55] transition-all cursor-pointer flex items-center justify-center gap-2">
+                <span class="w-2 h-2 bg-[#FE2C55] rotate-45"></span> MONEDAS TIKTOK
+            </button>
             
-            <!-- 2. TIENDA DE MERCANCÍA (DEBAJO DE INICIO) -->
+            <!-- 3. TIENDA DE MERCANCÍA (DEBAJO DE INICIO) -->
             <button onclick="changeView('merch')" class="text-2xl md:text-3xl text-white hover:text-green-400 transition-all cursor-pointer flex items-center justify-center gap-2">
                 <span class="w-2 h-2 bg-green-500 rotate-45"></span> TIENDA DE MERCANCÍA
             </button>
             
-            <!-- 3. CLASES & HUD -->
+            <!-- 4. CLASES & HUD -->
             <button onclick="changeView('databank')" class="text-2xl md:text-3xl text-white hover:text-cod-orange transition-all cursor-pointer flex items-center justify-center gap-2">
                 <span class="w-2 h-2 bg-cod-orange rotate-45"></span> CLASES & HUD
             </button>
 
-            <!-- 4. COMPRA Y VENTA DE CUENTAS -->
+            <!-- 5. COMPRA Y VENTA DE CUENTAS -->
             <button onclick="changeView('accounts')" class="text-2xl md:text-3xl text-white hover:text-blue-400 transition-all cursor-pointer flex items-center justify-center gap-2">
                 <span class="w-2 h-2 bg-blue-500 rotate-45"></span> COMPRA Y VENTA
             </button>
 
-            <!-- 5. HALL DE LA FAMA -->
+            <!-- 6. HALL DE LA FAMA -->
             <button onclick="changeView('hall')" class="text-2xl md:text-3xl text-white hover:text-red-500 transition-all cursor-pointer flex items-center justify-center gap-2">
                 <span class="w-2 h-2 bg-red-500 rotate-45"></span> HALL DE LA FAMA
             </button>
@@ -297,6 +302,13 @@
                 </svg>
                 <span id="textoRefrescar">Refrescar precios</span>
             </button>
+                        <!-- Acceso rápido a Monedas de TikTok -->
+            <button type="button" onclick="changeView('tiktok')"
+                class="mt-4 inline-flex items-center gap-2.5 px-5 py-2.5 bg-[#0a0a0a] border border-[#FE2C55]/40 hover:border-[#FE2C55] hover:bg-[#FE2C55]/10 text-gray-200 hover:text-white font-tech font-bold uppercase text-xs tracking-widest tactical-border transition-all active:scale-95 cursor-pointer">
+                <svg class="w-4 h-4 text-[#FE2C55]" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.6-4.13-1.47V14.5c0 3.23-2.61 5.86-5.83 5.86-3.22 0-5.83-2.63-5.83-5.86 0-3.23 2.61-5.86 5.83-5.86.3 0 .59.02.88.07V12.1a2.84 2.84 0 0 0-.88-.14c-1.58 0-2.85 1.29-2.85 2.88 0 1.59 1.27 2.88 2.85 2.88 1.58 0 2.85-1.29 2.85-2.88V0h.01z"/></svg>
+                <span>¿Buscas Monedas de TikTok? Ver precios &gt;</span>
+            </button>
+            
         </div>
 
     </div>
@@ -1288,6 +1300,198 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
 
         </div>
     </div>
+
+        <!-- ============================================================== -->
+    <!-- VISTA OCULTA: RECARGA DE MONEDAS TIKTOK                        -->
+    <!-- ============================================================== -->
+    <div id="view-tiktok" class="hidden fixed inset-0 z-[60] bg-[#050505] overflow-y-auto pt-20 pb-36 animate-fade-in">
+        <div class="max-w-3xl mx-auto px-4">
+
+            <!-- Botón Volver -->
+            <button onclick="changeView('home')" class="mb-6 text-[#FE2C55] font-tech uppercase tracking-[0.2em] cursor-pointer flex items-center gap-2 active:scale-95 transition-all group">
+                <span class="text-2xl group-hover:-translate-x-2 transition-transform">&lt;</span> VOLVER AL CUARTEL
+            </button>
+
+            <!-- Título -->
+            <div class="text-center mb-6">
+                <div class="flex items-center justify-center gap-4 mb-2">
+                    <div class="hidden md:block h-2 flex-grow bg-gradient-to-l from-[#FE2C55]/50 to-transparent skew-x-[20deg]"></div>
+                    <h2 class="text-3xl md:text-5xl font-military text-white uppercase tracking-wider text-center drop-shadow-[0_0_15px_rgba(254,44,85,0.4)]">
+                        MONEDAS <span class="text-[#FE2C55]">TIKTOK</span>
+                    </h2>
+                    <div class="hidden md:block h-2 flex-grow bg-gradient-to-r from-[#FE2C55]/50 to-transparent skew-x-[20deg]"></div>
+                </div>
+                <p class="text-gray-400 font-tech text-xs md:text-sm tracking-[0.25em] uppercase">
+                    Toca los paquetes para sumar tu recarga
+                </p>
+            </div>
+
+            <!-- MARCADOR SUPERIOR (ACUMULADOR) -->
+            <div class="bg-[#121212] border border-white/10 rounded-xl p-5 mb-5 shadow-xl">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-tech text-gray-400 uppercase tracking-widest">Monedas acumuladas</span>
+                    <!-- Controles: Retroceder y Basura -->
+                    <div class="flex items-center gap-2">
+                        <button id="btnUndoTikTok" type="button" onclick="deshacerMonedaTikTok()" disabled title="Retroceder al cambio anterior"
+                            class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 hover:border-white/40 text-gray-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center transition-all active:scale-90 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+                        </button>
+                        <button id="btnClearTikTok" type="button" onclick="limpiarMonedasTikTok()" disabled title="Vaciar todo"
+                            class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 hover:border-[#FE2C55] text-gray-300 hover:text-[#FE2C55] disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center transition-all active:scale-90 cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fila Principal: Monedas en blanco (izq) | Bolívares en gris (der) -->
+                <div class="flex items-baseline justify-between gap-4">
+                    <div class="flex items-center gap-2.5">
+                        <!-- Ícono Moneda Dorada TikTok -->
+                        <span class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-gradient-to-br from-yellow-300 via-amber-400 to-amber-600 flex items-center justify-center shadow-[0_0_12px_rgba(251,191,36,0.4)] shrink-0">
+                            <svg class="w-4 h-4 md:w-5 md:h-5 text-white drop-shadow" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.6-4.13-1.47V14.5c0 3.23-2.61 5.86-5.83 5.86-3.22 0-5.83-2.63-5.83-5.86 0-3.23 2.61-5.86 5.83-5.86.3 0 .59.02.88.07V12.1a2.84 2.84 0 0 0-.88-.14c-1.58 0-2.85 1.29-2.85 2.88 0 1.59 1.27 2.88 2.85 2.88 1.58 0 2.85-1.29 2.85-2.88V0h.01z"/></svg>
+                        </span>
+                        <span id="tiktokTotalCoins" class="text-4xl md:text-5xl font-tech font-bold text-white tracking-tight leading-none">0</span>
+                    </div>
+                    <div class="text-right">
+                        <span id="tiktokTotalBs" class="text-lg md:text-2xl font-tech font-semibold text-gray-500 tracking-wide">0 Bs.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAJA DE PAQUETES (ESTILO RECHARGE) -->
+            <div class="bg-[#121212] border border-white/10 rounded-xl p-4 md:p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-sm font-tech font-bold text-gray-300 uppercase tracking-wider">Recargar</span>
+                    <button type="button" onclick="actualizarPreciosTienda(true)"
+                        class="inline-flex items-center gap-1.5 text-xs font-tech text-gray-400 hover:text-white uppercase tracking-wider cursor-pointer transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                        <span>Refrescar precios</span>
+                    </button>
+                </div>
+
+                <!-- Grid de 8 Paquetes -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+
+                    <!-- 5 Monedas -->
+                    <button type="button" onclick="agregarMonedasTikTok(this)" data-coins="5" data-usdt="0.18"
+                        class="tiktok-card bg-[#1e1e1e] border border-white/10 hover:border-[#FE2C55] active:border-[#FE2C55] active:bg-[#FE2C55]/15 rounded-lg p-3.5 flex flex-col items-center justify-center transition-all active:scale-95 cursor-pointer">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 inline-flex items-center justify-center shrink-0">
+                                <svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.6-4.13-1.47V14.5c0 3.23-2.61 5.86-5.83 5.86-3.22 0-5.83-2.63-5.83-5.86 0-3.23 2.61-5.86 5.83-5.86.3 0 .59.02.88.07V12.1a2.84 2.84 0 0 0-.88-.14c-1.58 0-2.85 1.29-2.85 2.88 0 1.59 1.27 2.88 2.85 2.88 1.58 0 2.85-1.29 2.85-2.88V0h.01z"/></svg>
+                            </span>
+                            <span class="text-xl md:text-2xl font-tech font-bold text-white leading-none">5</span>
+                        </div>
+                        <span class="tiktok-precio-bs text-sm md:text-base font-tech font-bold text-gray-200 mt-1">...</span>
+                        <span class="text-[11px] font-tech text-gray-500 uppercase">0.18 USDT</span>
+                    </button>
+
+                    <!-- 70 Monedas -->
+                    <button type="button" onclick="agregarMonedasTikTok(this)" data-coins="70" data-usdt="1.5"
+                        class="tiktok-card bg-[#1e1e1e] border border-white/10 hover:border-[#FE2C55] active:border-[#FE2C55] active:bg-[#FE2C55]/15 rounded-lg p-3.5 flex flex-col items-center justify-center transition-all active:scale-95 cursor-pointer">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 inline-flex items-center justify-center shrink-0">
+                                <svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.6-4.13-1.47V14.5c0 3.23-2.61 5.86-5.83 5.86-3.22 0-5.83-2.63-5.83-5.86 0-3.23 2.61-5.86 5.83-5.86.3 0 .59.02.88.07V12.1a2.84 2.84 0 0 0-.88-.14c-1.58 0-2.85 1.29-2.85 2.88 0 1.59 1.27 2.88 2.85 2.88 1.58 0 2.85-1.29 2.85-2.88V0h.01z"/></svg>
+                            </span>
+                            <span class="text-xl md:text-2xl font-tech font-bold text-white leading-none">70</span>
+                        </div>
+                        <span class="tiktok-precio-bs text-sm md:text-base font-tech font-bold text-gray-200 mt-1">...</span>
+                        <span class="text-[11px] font-tech text-gray-500 uppercase">1.5 USDT</span>
+                    </button>
+
+                    <!-- 350 Monedas -->
+                    <button type="button" onclick="agregarMonedasTikTok(this)" data-coins="350" data-usdt="7"
+                        class="tiktok-card bg-[#1e1e1e] border border-white/10 hover:border-[#FE2C55] active:border-[#FE2C55] active:bg-[#FE2C55]/15 rounded-lg p-3.5 flex flex-col items-center justify-center transition-all active:scale-95 cursor-pointer">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 inline-flex items-center justify-center shrink-0">
+                                <svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.6-4.13-1.47V14.5c0 3.23-2.61 5.86-5.83 5.86-3.22 0-5.83-2.63-5.83-5.86 0-3.23 2.61-5.86 5.83-5.86.3 0 .59.02.88.07V12.1a2.84 2.84 0 0 0-.88-.14c-1.58 0-2.85 1.29-2.85 2.88 0 1.59 1.27 2.88 2.85 2.88 1.58 0 2.85-1.29 2.85-2.88V0h.01z"/></svg>
+                            </span>
+                            <span class="text-xl md:text-2xl font-tech font-bold text-white leading-none">350</span>
+                        </div>
+                        <span class="tiktok-precio-bs text-sm md:text-base font-tech font-bold text-gray-200 mt-1">...</span>
+                        <span class="text-[11px] font-tech text-gray-500 uppercase">7 USDT</span>
+                    </button>
+
+                    <!-- 700 Monedas -->
+                    <button type="button" onclick="agregarMonedasTikTok(this)" data-coins="700" data-usdt="13"
+                        class="tiktok-card bg-[#1e1e1e] border border-white/10 hover:border-[#FE2C55] active:border-[#FE2C55] active:bg-[#FE2C55]/15 rounded-lg p-3.5 flex flex-col items-center justify-center transition-all active:scale-95 cursor-pointer">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 inline-flex items-center justify-center shrink-0">
+                                <svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.6-4.13-1.47V14.5c0 3.23-2.61 5.86-5.83 5.86-3.22 0-5.83-2.63-5.83-5.86 0-3.23 2.61-5.86 5.83-5.86.3 0 .59.02.88.07V12.1a2.84 2.84 0 0 0-.88-.14c-1.58 0-2.85 1.29-2.85 2.88 0 1.59 1.27 2.88 2.85 2.88 1.58 0 2.85-1.29 2.85-2.88V0h.01z"/></svg>
+                            </span>
+                            <span class="text-xl md:text-2xl font-tech font-bold text-white leading-none">700</span>
+                        </div>
+                        <span class="tiktok-precio-bs text-sm md:text-base font-tech font-bold text-gray-200 mt-1">...</span>
+                        <span class="text-[11px] font-tech text-gray-500 uppercase">13 USDT</span>
+                    </button>
+
+                    <!-- 1,400 Monedas -->
+                    <button type="button" onclick="agregarMonedasTikTok(this)" data-coins="1400" data-usdt="23.5"
+                        class="tiktok-card bg-[#1e1e1e] border border-white/10 hover:border-[#FE2C55] active:border-[#FE2C55] active:bg-[#FE2C55]/15 rounded-lg p-3.5 flex flex-col items-center justify-center transition-all active:scale-95 cursor-pointer">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 inline-flex items-center justify-center shrink-0">
+                                <svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.6-4.13-1.47V14.5c0 3.23-2.61 5.86-5.83 5.86-3.22 0-5.83-2.63-5.83-5.86 0-3.23 2.61-5.86 5.83-5.86.3 0 .59.02.88.07V12.1a2.84 2.84 0 0 0-.88-.14c-1.58 0-2.85 1.29-2.85 2.88 0 1.59 1.27 2.88 2.85 2.88 1.58 0 2.85-1.29 2.85-2.88V0h.01z"/></svg>
+                            </span>
+                            <span class="text-xl md:text-2xl font-tech font-bold text-white leading-none">1,400</span>
+                        </div>
+                        <span class="tiktok-precio-bs text-sm md:text-base font-tech font-bold text-gray-200 mt-1">...</span>
+                        <span class="text-[11px] font-tech text-gray-500 uppercase">23.5 USDT</span>
+                    </button>
+
+                    <!-- 3,500 Monedas -->
+                    <button type="button" onclick="agregarMonedasTikTok(this)" data-coins="3500" data-usdt="58"
+                        class="tiktok-card bg-[#1e1e1e] border border-white/10 hover:border-[#FE2C55] active:border-[#FE2C55] active:bg-[#FE2C55]/15 rounded-lg p-3.5 flex flex-col items-center justify-center transition-all active:scale-95 cursor-pointer">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 inline-flex items-center justify-center shrink-0">
+                                <svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.6-4.13-1.47V14.5c0 3.23-2.61 5.86-5.83 5.86-3.22 0-5.83-2.63-5.83-5.86 0-3.23 2.61-5.86 5.83-5.86.3 0 .59.02.88.07V12.1a2.84 2.84 0 0 0-.88-.14c-1.58 0-2.85 1.29-2.85 2.88 0 1.59 1.27 2.88 2.85 2.88 1.58 0 2.85-1.29 2.85-2.88V0h.01z"/></svg>
+                            </span>
+                            <span class="text-xl md:text-2xl font-tech font-bold text-white leading-none">3,500</span>
+                        </div>
+                        <span class="tiktok-precio-bs text-sm md:text-base font-tech font-bold text-gray-200 mt-1">...</span>
+                        <span class="text-[11px] font-tech text-gray-500 uppercase">58 USDT</span>
+                    </button>
+
+                    <!-- 7,000 Monedas -->
+                    <button type="button" onclick="agregarMonedasTikTok(this)" data-coins="7000" data-usdt="114"
+                        class="tiktok-card bg-[#1e1e1e] border border-white/10 hover:border-[#FE2C55] active:border-[#FE2C55] active:bg-[#FE2C55]/15 rounded-lg p-3.5 flex flex-col items-center justify-center transition-all active:scale-95 cursor-pointer">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 inline-flex items-center justify-center shrink-0">
+                                <svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.6-4.13-1.47V14.5c0 3.23-2.61 5.86-5.83 5.86-3.22 0-5.83-2.63-5.83-5.86 0-3.23 2.61-5.86 5.83-5.86.3 0 .59.02.88.07V12.1a2.84 2.84 0 0 0-.88-.14c-1.58 0-2.85 1.29-2.85 2.88 0 1.59 1.27 2.88 2.85 2.88 1.58 0 2.85-1.29 2.85-2.88V0h.01z"/></svg>
+                            </span>
+                            <span class="text-xl md:text-2xl font-tech font-bold text-white leading-none">7,000</span>
+                        </div>
+                        <span class="tiktok-precio-bs text-sm md:text-base font-tech font-bold text-gray-200 mt-1">...</span>
+                        <span class="text-[11px] font-tech text-gray-500 uppercase">114 USDT</span>
+                    </button>
+
+                    <!-- 17,500 Monedas -->
+                    <button type="button" onclick="agregarMonedasTikTok(this)" data-coins="17500" data-usdt="280"
+                        class="tiktok-card bg-[#1e1e1e] border border-white/10 hover:border-[#FE2C55] active:border-[#FE2C55] active:bg-[#FE2C55]/15 rounded-lg p-3.5 flex flex-col items-center justify-center transition-all active:scale-95 cursor-pointer">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            <span class="w-4 h-4 rounded-full bg-gradient-to-br from-yellow-300 to-amber-500 inline-flex items-center justify-center shrink-0">
+                                <svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.6-4.13-1.47V14.5c0 3.23-2.61 5.86-5.83 5.86-3.22 0-5.83-2.63-5.83-5.86 0-3.23 2.61-5.86 5.83-5.86.3 0 .59.02.88.07V12.1a2.84 2.84 0 0 0-.88-.14c-1.58 0-2.85 1.29-2.85 2.88 0 1.59 1.27 2.88 2.85 2.88 1.58 0 2.85-1.29 2.85-2.88V0h.01z"/></svg>
+                            </span>
+                            <span class="text-xl md:text-2xl font-tech font-bold text-white leading-none">17,500</span>
+                        </div>
+                        <span class="tiktok-precio-bs text-sm md:text-base font-tech font-bold text-gray-200 mt-1">...</span>
+                        <span class="text-[11px] font-tech text-gray-500 uppercase">280 USDT</span>
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BARRA INFERIOR FIJA: BOTÓN ORDENAR -->
+        <div class="fixed bottom-0 left-0 right-0 z-[62] bg-gradient-to-t from-black via-black/95 to-transparent pt-6 pb-5 px-4">
+            <div class="max-w-3xl mx-auto">
+                <button id="btnOrdenarTikTok" type="button" onclick="ordenarMonedasTikTok()" disabled
+                    class="w-full py-4 px-6 rounded-full bg-[#FE2C55] hover:bg-[#e5244a] disabled:bg-gray-800 disabled:text-gray-500 text-white font-tech font-bold text-lg uppercase tracking-widest shadow-[0_0_25px_rgba(254,44,85,0.45)] disabled:shadow-none active:scale-95 transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:cursor-not-allowed">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span id="textoBtnOrdenarTikTok">Selecciona tus monedas</span>
+                </button>
+            </div>
+        </div>
+    </div>
     
     <!-- === FOOTER REPARADO: REDES, BRILLO Y TEXTO VISIBLE === -->
     <footer class="relative z-10 bg-[#020202] pt-16 pb-24 border-t border-white/10 overflow-hidden">
@@ -1557,7 +1761,8 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
                 databank: document.getElementById('view-databank'), 
                 hall: document.getElementById('view-hall'),
                 accounts: document.getElementById('view-accounts'),
-                merch: document.getElementById('view-merch')
+                merch: document.getElementById('view-merch'),
+                tiktok: document.getElementById('view-tiktok')
             };
             Object.values(views).forEach(v => { if(v) v.classList.add('hidden'); });
             if(views[view]) views[view].classList.remove('hidden');
@@ -1774,15 +1979,20 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
             if (m) m.classList.add('opacity-0', 'pointer-events-none');
         }
     </script>
-<script>
-    
+    <script>
         // ==============================================
-        // SISTEMA DE PRECIOS AUTOMÁTICOS EN BOLÍVARES
+        // SISTEMA DE PRECIOS AUTOMÁTICOS (CP + TIKTOK)
         // ==============================================
         const API_TASA_URL = "https://ve.dolarapi.com/v1/dolares/paralelo";
         const AJUSTE_TASA = 1.035;
         const STORAGE_KEY_TASA = "tcod_ultima_tasa";
-        const PAQUETES_REDONDEO_10 = ["80 CP", "Pase de Suministros Semanal"];
+        const TELEFONO_ADMIN_WA = "584129562946";
+
+        const PAQUETES_CP_REDONDEO_10 = ["80 CP", "Pase de Suministros Semanal"];
+        const PAQUETES_TIKTOK_REDONDEO_10 = [5, 70];
+
+        let tasaActualTienda = null;
+        let historialTikTok = [];
 
         async function obtenerTasaEnVivo() {
             try {
@@ -1803,17 +2013,16 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
             }
         }
 
-        function formatearBolivares(monto, nombrePaquete) {
-            const paquete = (nombrePaquete || "").trim();
-            let montoFinal;
-
-            if (PAQUETES_REDONDEO_10.includes(paquete)) {
-                montoFinal = Math.floor(monto / 10) * 10;
-            } else {
-                montoFinal = Math.floor(monto / 50) * 50;
+        function redondearMontoBs(monto, esRedondeo10) {
+            if (esRedondeo10) {
+                const r10 = Math.floor(monto / 10) * 10;
+                return r10 > 0 ? r10 : Math.ceil(monto);
             }
+            return Math.floor(monto / 50) * 50;
+        }
 
-            return montoFinal.toLocaleString("es-VE", {
+        function formatearNumeroBs(montoEntero) {
+            return montoEntero.toLocaleString("es-VE", {
                 maximumFractionDigits: 0
             }) + " Bs.";
         }
@@ -1828,15 +2037,18 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
             if (texto) texto.textContent = "Actualizando...";
 
             const tasa = await obtenerTasaEnVivo();
-            const tarjetas = document.querySelectorAll(".cp-card");
+            tasaActualTienda = tasa;
 
-            tarjetas.forEach((tarjeta) => {
+            // 1. Actualizar tarjetas de CP Store
+            document.querySelectorAll(".cp-card").forEach((tarjeta) => {
                 const etiquetaBs = tarjeta.querySelector(".precio-bs");
-                const nombrePaquete = tarjeta.getAttribute("data-paquete");
+                const nombrePaquete = (tarjeta.getAttribute("data-paquete") || "").trim();
 
                 if (tasa) {
                     const precioUsdt = parseFloat(tarjeta.getAttribute("data-usdt"));
-                    const textoBs = formatearBolivares(precioUsdt * tasa * AJUSTE_TASA, nombrePaquete);
+                    const esR10 = PAQUETES_CP_REDONDEO_10.includes(nombrePaquete);
+                    const montoRedondeado = redondearMontoBs(precioUsdt * tasa * AJUSTE_TASA, esR10);
+                    const textoBs = formatearNumeroBs(montoRedondeado);
                     if (etiquetaBs) etiquetaBs.textContent = textoBs;
                     tarjeta.setAttribute("data-bs-actual", textoBs);
                 } else {
@@ -1844,6 +2056,27 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
                     tarjeta.setAttribute("data-bs-actual", "Precio por confirmar");
                 }
             });
+
+            // 2. Actualizar tarjetas de Monedas TikTok
+            document.querySelectorAll(".tiktok-card").forEach((tarjeta) => {
+                const etiquetaBs = tarjeta.querySelector(".tiktok-precio-bs");
+                const coins = parseInt(tarjeta.getAttribute("data-coins"), 10);
+
+                if (tasa) {
+                    const precioUsdt = parseFloat(tarjeta.getAttribute("data-usdt"));
+                    const esR10 = PAQUETES_TIKTOK_REDONDEO_10.includes(coins);
+                    const montoRedondeado = redondearMontoBs(precioUsdt * tasa * AJUSTE_TASA, esR10);
+                    const textoBs = formatearNumeroBs(montoRedondeado);
+                    if (etiquetaBs) etiquetaBs.textContent = textoBs;
+                    tarjeta.setAttribute("data-bs-num", montoRedondeado.toString());
+                } else {
+                    if (etiquetaBs) etiquetaBs.textContent = "Consultar";
+                    tarjeta.setAttribute("data-bs-num", "0");
+                }
+            });
+
+            // Recalcular el contador acumulado de TikTok si ya tenía monedas
+            actualizarContadorTikTok();
 
             if (icono) icono.classList.remove("animate-spin");
             if (btn) btn.disabled = false;
@@ -1860,6 +2093,7 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
             }
         }
 
+        // Selección de paquetes CP Store
         function seleccionarPaqueteCP(boton) {
             const nombrePaquete = boton.getAttribute("data-paquete");
             const precioBs = boton.getAttribute("data-bs-actual") || "Precio por confirmar";
@@ -1870,10 +2104,101 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
             }
         }
 
-        document.addEventListener("DOMContentLoaded", () => {
+        // ==============================================
+        // CALCULADORA ACUMULATIVA DE MONEDAS TIKTOK
+        // ==============================================
+        function agregarMonedasTikTok(boton) {
+            const coins = parseInt(boton.getAttribute("data-coins"), 10);
+            const usdt = parseFloat(boton.getAttribute("data-usdt"));
+            historialTikTok.push({ coins, usdt });
+            actualizarContadorTikTok();
+        }
+
+        function deshacerMonedaTikTok() {
+            if (historialTikTok.length > 0) {
+                historialTikTok.pop();
+                actualizarContadorTikTok();
+            }
+        }
+
+        function limpiarMonedasTikTok() {
+            historialTikTok = [];
+            actualizarContadorTikTok();
+        }
+
+        function calcularTotalesTikTok() {
+            let totalCoins = 0;
+            let totalUsdt = 0;
+            let totalBs = 0;
+
+            historialTikTok.forEach((item) => {
+                totalCoins += item.coins;
+                totalUsdt += item.usdt;
+                if (tasaActualTienda) {
+                    const esR10 = PAQUETES_TIKTOK_REDONDEO_10.includes(item.coins);
+                    totalBs += redondearMontoBs(item.usdt * tasaActualTienda * AJUSTE_TASA, esR10);
+                }
+            });
+
+            return { totalCoins, totalUsdt, totalBs };
+        }
+
+        function actualizarContadorTikTok() {
+            const elCoins = document.getElementById("tiktokTotalCoins");
+            const elBs = document.getElementById("tiktokTotalBs");
+            const btnUndo = document.getElementById("btnUndoTikTok");
+            const btnClear = document.getElementById("btnClearTikTok");
+            const btnOrdenar = document.getElementById("btnOrdenarTikTok");
+            const txtOrdenar = document.getElementById("textoBtnOrdenarTikTok");
+
+            const { totalCoins, totalBs } = calcularTotalesTikTok();
+            const tieneItems = totalCoins > 0;
+
+            if (elCoins) elCoins.textContent = totalCoins.toLocaleString("es-VE");
+
+            if (elBs) {
+                if (!tieneItems) {
+                    elBs.textContent = "0 Bs.";
+                } else if (tasaActualTienda) {
+                    elBs.textContent = formatearNumeroBs(totalBs);
+                } else {
+                    elBs.textContent = "Consultar";
+                }
+            }
+
+            if (btnUndo) btnUndo.disabled = !tieneItems;
+            if (btnClear) btnClear.disabled = !tieneItems;
+            if (btnOrdenar) btnOrdenar.disabled = !tieneItems;
+
+            if (txtOrdenar) {
+                txtOrdenar.textContent = tieneItems
+                    ? `Ordenar ${totalCoins.toLocaleString("es-VE")} monedas`
+                    : "Selecciona tus monedas";
+            }
+        }
+
+        function ordenarMonedasTikTok() {
+            const { totalCoins, totalUsdt, totalBs } = calcularTotalesTikTok();
+            if (totalCoins <= 0) return;
+
+            const coinsTxt = totalCoins.toLocaleString("es-VE");
+            const usdtTxt = Number(totalUsdt.toFixed(2));
+            const bsTxt = tasaActualTienda ? formatearNumeroBs(totalBs) : "Precio por confirmar";
+            const mensaje = `Hola Comandante, quiero ordenar ${coinsTxt} monedas de TikTok (${bsTxt})`;
+
+            const linkWa = `https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(mensaje)}`;
+            window.open(linkWa, "_blank");
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", () => actualizarPreciosTienda(false));
+        } else {
             actualizarPreciosTienda(false);
-        });
-    </script>
+        }
+                </script>
+        
+    
+        
                 
 </body>
                 
