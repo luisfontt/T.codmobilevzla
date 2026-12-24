@@ -1775,12 +1775,14 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
         }
     </script>
 <script>
-            // ==============================================
+                <script>
+        // ==============================================
         // SISTEMA DE PRECIOS AUTOMÁTICOS EN BOLÍVARES
         // ==============================================
         const API_TASA_URL = "https://ve.dolarapi.com/v1/dolares/paralelo";
         const AJUSTE_TASA = 1.035;
         const STORAGE_KEY_TASA = "tcod_ultima_tasa";
+        const PAQUETES_REDONDEO_10 = ["80 CP", "Pase de Suministros Semanal"];
 
         async function obtenerTasaEnVivo() {
             try {
@@ -1801,8 +1803,17 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
             }
         }
 
-        function formatearBolivares(monto) {
-            return Math.ceil(monto).toLocaleString("es-VE", {
+        function formatearBolivares(monto, nombrePaquete) {
+            const paquete = (nombrePaquete || "").trim();
+            let montoFinal;
+
+            if (PAQUETES_REDONDEO_10.includes(paquete)) {
+                montoFinal = Math.floor(monto / 10) * 10;
+            } else {
+                montoFinal = Math.floor(monto / 50) * 50;
+            }
+
+            return montoFinal.toLocaleString("es-VE", {
                 maximumFractionDigits: 0
             }) + " Bs.";
         }
@@ -1821,9 +1832,11 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
 
             tarjetas.forEach((tarjeta) => {
                 const etiquetaBs = tarjeta.querySelector(".precio-bs");
+                const nombrePaquete = tarjeta.getAttribute("data-paquete");
+
                 if (tasa) {
                     const precioUsdt = parseFloat(tarjeta.getAttribute("data-usdt"));
-                    const textoBs = formatearBolivares(precioUsdt * tasa * AJUSTE_TASA);
+                    const textoBs = formatearBolivares(precioUsdt * tasa * AJUSTE_TASA, nombrePaquete);
                     if (etiquetaBs) etiquetaBs.textContent = textoBs;
                     tarjeta.setAttribute("data-bs-actual", textoBs);
                 } else {
@@ -1860,7 +1873,7 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
         document.addEventListener("DOMContentLoaded", () => {
             actualizarPreciosTienda(false);
         });
-</script>
+    </script>
                 
 </body>
                 
