@@ -1,0 +1,23 @@
+{
+  "name": "T.CODmobileVZLA",
+  "short_name": "T.COD VZLA",
+  "description": "Torneos, sorteos, CP Store, Monedas TikTok y Nombres Tácticos para COD Mobile.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
