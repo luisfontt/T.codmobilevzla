@@ -1,10 +1,10 @@
-const CACHE_NAME = "tcod-vzla-v1";
+const CACHE_NAME = "tcod-vzla-v2";
 const ASSETS = [
   "/",
   "/index.html",
   "/manifest.json",
-  "/images/icon-192.png",
-  "/images/icon-512.png"
+  "/Images/icon-192.png",
+  "/Images/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
