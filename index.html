@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#050505">
     <link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/Images/icon-192.png">
+<link rel="apple-touch-icon" href="/Images/icon-192.png?v=2">
 
-    <meta name="apple-mobile-web-app-title" content="T.CODmobileVZLA">
+    <meta name="apple-mobile-web-app-title" content="T.COD">
     
     <title>T.CODmobileVZLA - Torneos</title>
     
@@ -3149,42 +3149,7 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
   });
 }
                   </script>
-                // Cerrar desplegable de idiomas
-        const dd = document.getElementById('langDropdown');
-        const arrow = document.getElementById('langArrow');
-        if (dd) dd.classList.add('hidden');
-        if (arrow) arrow.classList.remove('rotate-180');
-
-        // Si estaba en Monedas TikTok y pasa a inglés, volver al inicio
-        const viewTiktok = document.getElementById('view-tiktok');
-        if (isEn && viewTiktok && !viewTiktok.classList.contains('hidden') && typeof changeView === 'function') {
-            changeView('home');
-        }
-
-        // Ocultar CP Store, Tutoriales y Liga Mensual en inglés (Zona de Combate se mantiene)
-        const storeSec = document.getElementById('store-section');
-        const tutSec = document.getElementById('tutorials-section');
-        const rankSec = document.getElementById('ranking-section');
-        const combatSec = document.getElementById('combat-section');
-        const waCta = document.getElementById('whatsapp-cta-section');
-        const regSec = document.getElementById('registration-section');
-
-        if (storeSec) storeSec.classList.toggle('hidden', isEn);
-        if (tutSec) tutSec.classList.toggle('hidden', isEn);
-        if (rankSec) rankSec.classList.toggle('hidden', isEn);
-        if (combatSec) combatSec.classList.remove('hidden');
-
-        // Ocultar Monedas TikTok y Tienda CP del menú lateral en inglés
-        document.querySelectorAll('#tacticalMenu button[onclick*="tiktok"], #tacticalMenu button[onclick*="store-section"]').forEach((el) => {
-            el.classList.toggle('hidden', isEn);
-        });
-
-        // Orden en ambos idiomas
-        const ordenes = ['order-1', 'order-2', 'order-3', 'order-4', 'order-5', 'order-6'];
-        [waCta, storeSec, tutSec, rankSec, combatSec, regSec].forEach((el) => {
-            if (el) el.classList.remove(...ordenes);
-        });
-
+                
 <!-- === SCRIPT: INSTALAR APP + ACORDEÓN WHATSAPP + IDIOMAS (LATAM / UNITED STATES) === -->
 <script>
     let deferredInstallPrompt = null;
