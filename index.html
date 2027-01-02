@@ -66,6 +66,18 @@
       
       .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
       @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+              .accordion-chevron {
+        transition: transform 0.25s ease;
+      }
+      details[open] .accordion-chevron {
+        transform: rotate(180deg);
+      }
+      .gallery-dot {
+        height: 7px;
+        border-radius: 9999px;
+        transition: all 0.2s ease;
+      }
+        
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-cod-orange selection:text-black">
@@ -500,16 +512,30 @@
                 </svg>
                 <span id="textoRefrescar">Refrescar precios</span>
             </button>
-                        <!-- Acceso rápido a Monedas de TikTok -->
-            <button type="button" onclick="changeView('tiktok')"
-                class="mt-4 inline-flex items-center gap-2.5 px-5 py-2.5 bg-[#0a0a0a] border border-[#FE2C55]/40 hover:border-[#FE2C55] hover:bg-[#FE2C55]/10 text-gray-200 hover:text-white font-tech font-bold uppercase text-xs tracking-widest tactical-border transition-all active:scale-95 cursor-pointer">
-                <svg class="w-4 h-4 text-[#FE2C55]" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.6-4.13-1.47V14.5c0 3.23-2.61 5.86-5.83 5.86-3.22 0-5.83-2.63-5.83-5.86 0-3.23 2.61-5.86 5.83-5.86.3 0 .59.02.88.07V12.1a2.84 2.84 0 0 0-.88-.14c-1.58 0-2.85 1.29-2.85 2.88 0 1.59 1.27 2.88 2.85 2.88 1.58 0 2.85-1.29 2.85-2.88V0h.01z"/></svg>
-                <span>¿Buscas Monedas de TikTok? Ver precios &gt;</span>
-            </button>
-            
-        </div>
+                                                <!-- ACORDEÓN: MONEDAS TIKTOK (EN PÁGINA PRINCIPAL) -->
+            <div id="tiktokAccordion" class="mt-5 w-full max-w-2xl tactical-border bg-[#0a0a0a] border border-[#FE2C55]/40 overflow-hidden">
+                <button id="tiktokAccordionBtn" type="button" onclick="toggleTiktokAccordion()"
+                    aria-expanded="false" aria-controls="tiktokAccordionContent"
+                    class="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left bg-[#12090c] hover:bg-[#1b0d12] transition-colors cursor-pointer">
+                    <span class="inline-flex items-center gap-2.5 text-xs md:text-sm font-tech font-bold uppercase tracking-widest text-gray-100">
+                        <svg class="w-4 h-4 text-[#FE2C55] shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.17-2.89-.6-4.13-1.47V14.5c0 3.23-2.61 5.86-5.83 5.86-3.22 0-5.83-2.63-5.83-5.86 0-3.23 2.61-5.86 5.83-5.86.3 0 .59.02.88.07V12.1a2.84 2.84 0 0 0-.88-.14c-1.58 0-2.85 1.29-2.85 2.88 0 1.59 1.27 2.88 2.85 2.88 1.58 0 2.85-1.29 2.85-2.88V0h.01z"/></svg>
+                        <span>Monedas de TikTok</span>
+                    </span>
+                    <span id="tiktokAccordionArrow" class="text-[#FE2C55] text-lg font-bold transition-transform duration-300">⌄</span>
+                </button>
 
-    </div>
+                <div id="tiktokAccordionContent" class="hidden px-4 pb-4 pt-3 border-t border-white/10 space-y-3 animate-fade-in">
+                    <div id="tiktokAccordionGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-xs font-tech text-gray-400">
+                        <span>Precios calculados con tu tasa actual</span>
+                        <button type="button" onclick="changeView('tiktok')" class="text-[#FE2C55] hover:underline font-bold uppercase tracking-wider cursor-pointer">
+                            Abrir calculadora completa &gt;
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+</div>
 </section>
 
             <!-- ============================================= -->
@@ -1341,159 +1367,261 @@
 
         </div>
     </div>
-    <!-- ============================================================== -->
+    
+
+                        <!-- ============================================================== -->
     <!-- VISTA OCULTA: TIENDA DE MERCANCÍA OFICIAL                     -->
     <!-- ============================================================== -->
-    <div id="view-merch" class="hidden fixed inset-0 z-[60] bg-[#050505] overflow-y-auto pt-24 pb-20 animate-fade-in">
-        <div class="max-w-5xl mx-auto px-4">
-            
-            <!-- Botón Volver -->
-            <button onclick="changeView('home')" class="mb-10 text-green-400 font-tech uppercase tracking-[0.2em] cursor-pointer flex items-center gap-2 active:scale-95 transition-all group">
-                <span class="text-2xl group-hover:-translate-x-2 transition-transform"><</span> VOLVER AL CUARTEL
-            </button>
+    <div id="view-merch" class="hidden fixed inset-0 z-[60] bg-[#050505] overflow-y-auto pt-20 pb-24 animate-fade-in">
+        <div class="max-w-4xl mx-auto px-4">
 
-            <!-- Título Principal -->
-            <div class="text-center mb-12">
-                <div class="flex items-center justify-center gap-4 mb-4">
+            <!-- Fila superior: Volver al cuartel + Botón rápido de carrito -->
+            <div class="flex items-center justify-between gap-3 mb-6">
+                <button type="button" onclick="changeView('home')" class="text-green-400 font-tech uppercase tracking-[0.2em] cursor-pointer flex items-center gap-2 active:scale-95 transition-all group">
+                    <span class="text-2xl group-hover:-translate-x-2 transition-transform">&lt;</span> VOLVER AL CUARTEL
+                </button>
+                <button type="button" onclick="openMerchCart()" class="px-3.5 py-2 bg-[#0a0a0a] border border-green-500/40 hover:border-green-400 text-green-400 font-military text-xs uppercase tracking-wider tactical-border cursor-pointer">
+                    Tu carrito <span class="font-tech font-light text-gray-400">(<span id="merchViewCartCount">0</span>)</span>
+                </button>
+            </div>
+
+            <!-- Título con líneas y resplandor (acorde al resto de vistas) -->
+            <div class="text-center mb-8">
+                <div class="flex items-center justify-center gap-4 mb-2">
                     <div class="hidden md:block h-2 flex-grow bg-gradient-to-l from-green-500/50 to-transparent skew-x-[20deg]"></div>
                     <h2 class="text-3xl md:text-5xl font-military text-white uppercase tracking-wider text-center drop-shadow-[0_0_15px_rgba(34,197,94,0.5)]">
                         TIENDA DE <span class="text-green-500">MERCANCÍA</span>
                     </h2>
                     <div class="hidden md:block h-2 flex-grow bg-gradient-to-r from-green-500/50 to-transparent skew-x-[-20deg]"></div>
                 </div>
-                <p class="text-gray-400 font-tech text-sm md:text-base tracking-[0.3em] uppercase">
+                <p class="text-gray-400 font-tech text-xs md:text-sm tracking-[0.3em] uppercase">
                     Equipamiento Oficial T.CODmobileVZLA
                 </p>
             </div>
 
-            <!-- CUADRÍCULA DE PRODUCTOS -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- PRODUCTO 1: SHORT DE PLAYA - SKULLS CAMO (PORTADA ACTUALIZADA) -->
-                <div class="bg-[#0a0a0a] border border-white/10 p-5 tactical-border group hover:border-green-500 transition-all flex flex-col shadow-xl">
-                    
-                    <!-- FOTO PRINCIPAL / PORTADA GRANDE (FOTO PRINCIPAL ASIGNADA) -->
-                    <div class="relative h-64 bg-gray-900 mb-3 flex items-center justify-center overflow-hidden rounded border border-white/5 cursor-pointer group/zoom" onclick="openGalleryModal(['images/WhatsApp Image 2026-08-28 at 02.14.32.jpeg', 'images/short2.jpg', 'images/short3.jpg', 'images/short4.jpg'], 0)">
-                        <div class="absolute top-2 left-2 z-20 bg-green-600 text-black text-[9px] font-black px-2 py-0.5 font-tech tracking-wider uppercase">NUEVO DROP • T.COD</div>
-                        <img id="main-merch-img-short" src="images/WhatsApp Image 2026-08-28 at 02.14.32.jpeg" alt="Short de Playa Skulls Camo" class="w-full h-full object-cover opacity-90 group-hover/zoom:opacity-100 group-hover/zoom:scale-105 transition-all duration-300">
-                        <div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover/zoom:opacity-100 transition-opacity duration-300 z-10">
-                            <span class="text-white font-military text-xs tracking-widest bg-black/90 border border-white/20 px-4 py-2 rounded shadow-lg">VER FOTOS (4) 🔍</span>
-                        </div>
-                    </div>
-
-                    <!-- MINIATURAS PEQUEÑAS (1, 2 y 3) - CUADRADAS 1:1 -->
-                    <div class="grid grid-cols-3 gap-2.5 mb-4">
-                        <div class="aspect-square bg-gray-900 rounded border border-white/10 hover:border-green-500 overflow-hidden cursor-pointer opacity-80 hover:opacity-100 transition-all shadow-md" onclick="openGalleryModal(['images/WhatsApp Image 2026-08-28 at 02.14.32.jpeg', 'images/short2.jpg', 'images/short3.jpg', 'images/short4.jpg'], 1)">
-                            <img src="images/short2.jpg" alt="Vista 2" class="w-full h-full object-cover">
-                        </div>
-                        <div class="aspect-square bg-gray-900 rounded border border-white/10 hover:border-green-500 overflow-hidden cursor-pointer opacity-80 hover:opacity-100 transition-all shadow-md" onclick="openGalleryModal(['images/WhatsApp Image 2026-08-28 at 02.14.32.jpeg', 'images/short2.jpg', 'images/short3.jpg', 'images/short4.jpg'], 2)">
-                            <img src="images/short3.jpg" alt="Vista 3" class="w-full h-full object-cover">
-                        </div>
-                        <div class="aspect-square bg-gray-900 rounded border border-white/10 hover:border-green-500 overflow-hidden cursor-pointer opacity-80 hover:opacity-100 transition-all shadow-md" onclick="openGalleryModal(['images/WhatsApp Image 2026-08-28 at 02.14.32.jpeg', 'images/short2.jpg', 'images/short3.jpg', 'images/short4.jpg'], 3)">
-                            <img src="images/short4.jpg" alt="Vista 4" class="w-full h-full object-cover">
-                        </div>
-                    </div>
-
-                    <!-- INFORMACIÓN DEL PRODUCTO -->
-                    <div class="flex flex-col flex-grow">
-                        <h4 class="text-2xl font-military text-white mb-1 uppercase tracking-wide">Short de Playa - Skulls Camo</h4>
-                        
-                        <!-- MUESTRA DE COLOR CON LAS DOS BOLITAS HEXADECIMALES -->
-                        <div class="flex items-center gap-2 mb-1.5">
-                            <div class="flex items-center gap-1 shrink-0">
-                                <span class="w-3.5 h-3.5 rounded-full border border-white/30 shadow-sm" style="background-color: #071427;" title="Azul Marino"></span>
-                                <span class="w-3.5 h-3.5 rounded-full border border-white/30 shadow-sm" style="background-color: #BEC8CA;" title="Gris Hielo"></span>
-                            </div>
-                            <span class="text-xs text-gray-300 font-tech uppercase tracking-wider">Gama Azul Marino y Gris Hielo</span>
-                        </div>
-
-                        <!-- TALLA -->
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="text-xs text-gray-400 font-tech uppercase tracking-widest">Talla: <strong class="text-cod-gold">Todas / Hecho a medida</strong></span>
-                        </div>
-
-                        <p class="text-gray-400 font-tech text-xs mb-6 uppercase tracking-wider flex-grow leading-relaxed">
-                            Short playero con camuflaje táctico de calaveras exclusivo de Call of Duty. Confeccionado a tu medida, tela de alta resistencia, suave al tacto, semipermeable y de secado rápido.
-                        </p>
-                        
-                        <!-- PRECIO Y BOTÓN WHATSAPP -->
-                        <div class="border-t border-white/10 pt-4 flex flex-col gap-3 mt-auto">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs text-gray-500 font-tech uppercase tracking-widest">Precio Oficial</span>
-                                <span class="text-2xl font-military text-cod-gold drop-shadow-md">30$ BCV</span>
-                            </div>
-                            <a href="https://wa.me/584129562946?text=Hola%20Comandante%2C%20quiero%20consultar%20disponibilidad%20%2F%20comprar%3A%20Short%20de%20Playa%20-%20Skulls%20Camo%20(Talla%20Hecho%20a%20medida%20-%2030%24%20BCV)" target="_blank" rel="noopener noreferrer" class="w-full py-4 bg-green-600 hover:bg-green-500 text-white font-military text-sm uppercase tracking-widest text-center tactical-border shadow-[0_0_15px_rgba(34,197,94,0.3)] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                                CONSULTAR / COMPRAR
-                            </a>
-                        </div>
-                    </div>
+            <!-- BARRA DE CATEGORÍAS -->
+            <div class="mb-8 -mx-4 px-4 overflow-x-auto no-scrollbar border-b border-white/10 pb-4">
+                <div id="merchCategories" class="flex items-center gap-2 min-w-max">
+                    <button type="button" onclick="filtrarMerch('todo', this)" class="merch-cat-btn px-3.5 py-1.5 text-xs font-military uppercase tracking-wider rounded-md bg-green-600 text-black font-bold border border-green-400 cursor-pointer transition-all">TODO</button>
+                    <button type="button" onclick="filtrarMerch('tecnologia', this)" class="merch-cat-btn px-3.5 py-1.5 text-xs font-military uppercase tracking-wider rounded-md bg-green-950/60 text-green-400 border border-green-500/40 hover:bg-green-600 hover:text-black cursor-pointer transition-all">TECNOLOGÍA</button>
+                    <button type="button" onclick="filtrarMerch('gorras', this)" class="merch-cat-btn px-3.5 py-1.5 text-xs font-military uppercase tracking-wider rounded-md bg-green-950/60 text-green-400 border border-green-500/40 hover:bg-green-600 hover:text-black cursor-pointer transition-all">GORRAS</button>
+                    <button type="button" onclick="filtrarMerch('camisas', this)" class="merch-cat-btn px-3.5 py-1.5 text-xs font-military uppercase tracking-wider rounded-md bg-green-950/60 text-green-400 border border-green-500/40 hover:bg-green-600 hover:text-black cursor-pointer transition-all">CAMISAS</button>
+                    <button type="button" onclick="filtrarMerch('pantalones', this)" class="merch-cat-btn px-3.5 py-1.5 text-xs font-military uppercase tracking-wider rounded-md bg-green-950/60 text-green-400 border border-green-500/40 hover:bg-green-600 hover:text-black cursor-pointer transition-all">PANTALONES</button>
+                    <button type="button" onclick="filtrarMerch('otro', this)" class="merch-cat-btn px-3.5 py-1.5 text-xs font-military uppercase tracking-wider rounded-md bg-green-950/60 text-green-400 border border-green-500/40 hover:bg-green-600 hover:text-black cursor-pointer transition-all">OTRO</button>
                 </div>
-                
-               <!-- PRODUCTO 2: GORRA MONKEY BOMB (MINIS ACTUALIZADAS) -->
-                <div class="bg-[#0a0a0a] border border-white/10 p-5 tactical-border group hover:border-green-500 transition-all flex flex-col shadow-xl">
-                    
-                    <!-- FOTO PRINCIPAL / PORTADA GRANDE -->
-                    <div class="relative h-64 bg-gray-900 mb-3 flex items-center justify-center overflow-hidden rounded border border-white/5 cursor-pointer group/zoom" onclick="openGalleryModal(['images/Picsart_26-08-24_18-46-55-796.png', 'images/Monkeybombgorra 1.png', 'images/Monkeybombgorra 2.png', 'images/Monkeybombgorra 3.png'], 0)">
-                        <div class="absolute top-2 left-2 z-20 bg-green-600 text-black text-[9px] font-black px-2 py-0.5 font-tech tracking-wider uppercase">OFICIAL T.COD</div>
-                        <img id="main-merch-img-1" src="images/Picsart_26-08-24_18-46-55-796.png" alt="Gorra Monkey Bomb" class="w-full h-full object-cover opacity-90 group-hover/zoom:opacity-100 group-hover/zoom:scale-105 transition-all duration-300">
-                        <div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover/zoom:opacity-100 transition-opacity duration-300 z-10">
-                            <span class="text-white font-military text-xs tracking-widest bg-black/90 border border-white/20 px-4 py-2 rounded shadow-lg">VER FOTOS (4) 🔍</span>
-                        </div>
-                    </div>
-
-                    <!-- MINIATURAS PEQUEÑAS (1, 2 y 3) - CUADRADAS 1:1 -->
-                    <div class="grid grid-cols-3 gap-2.5 mb-4">
-                        <!-- Miniatura 1 -->
-                        <div class="aspect-square bg-gray-900 rounded border border-white/10 hover:border-green-500 overflow-hidden cursor-pointer opacity-80 hover:opacity-100 transition-all shadow-md" onclick="openGalleryModal(['images/Picsart_26-08-24_18-46-55-796.png', 'images/Monkeybombgorra 1.png', 'images/Monkeybombgorra 2.png', 'images/Monkeybombgorra 3.png'], 1)">
-                            <img src="images/Monkeybombgorra 1.png" alt="Vista 2" class="w-full h-full object-cover">
-                        </div>
-                        <!-- Miniatura 2 -->
-                        <div class="aspect-square bg-gray-900 rounded border border-white/10 hover:border-green-500 overflow-hidden cursor-pointer opacity-80 hover:opacity-100 transition-all shadow-md" onclick="openGalleryModal(['images/Picsart_26-08-24_18-46-55-796.png', 'images/Monkeybombgorra 1.png', 'images/Monkeybombgorra 2.png', 'images/Monkeybombgorra 3.png'], 2)">
-                            <img src="images/Monkeybombgorra 2.png" alt="Vista 3" class="w-full h-full object-cover">
-                        </div>
-                        <!-- Miniatura 3 -->
-                        <div class="aspect-square bg-gray-900 rounded border border-white/10 hover:border-green-500 overflow-hidden cursor-pointer opacity-80 hover:opacity-100 transition-all shadow-md" onclick="openGalleryModal(['images/Picsart_26-08-24_18-46-55-796.png', 'images/Monkeybombgorra 1.png', 'images/Monkeybombgorra 2.png', 'images/Monkeybombgorra 3.png'], 3)">
-                            <img src="images/Monkeybombgorra 3.png" alt="Vista 4" class="w-full h-full object-cover">
-                        </div>
-                    </div>
-
-                    <!-- INFORMACIÓN DEL PRODUCTO -->
-                    <div class="flex flex-col flex-grow">
-                        <h4 class="text-2xl font-military text-white mb-1 uppercase tracking-wide">Gorra Monkey Bomb</h4>
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="w-2 h-2 rounded-full bg-amber-200"></span>
-                            <span class="text-xs text-gray-300 font-tech uppercase tracking-widest">Color: <strong class="text-white">Beige</strong></span>
-                        </div>
-                        <p class="text-gray-400 font-tech text-xs mb-6 uppercase tracking-wider flex-grow leading-relaxed">
-                            Gorra con Parche Grande del Icónico Monkey Bomb de Call of Duty, Cierre de Velcro Ajustable.
-Pensado para los Veteranos y Nostálgicos del Black Ops.
-                        </p>
-                        
-                        <!-- PRECIO Y BOTÓN WHATSAPP -->
-                        <div class="border-t border-white/10 pt-4 flex flex-col gap-3 mt-auto">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs text-gray-500 font-tech uppercase tracking-widest">Precio Oficial</span>
-                                <span class="text-2xl font-military text-cod-gold drop-shadow-md">20$ BCV</span>
-                            </div>
-                            <a href="https://wa.me/584129562946?text=Hola%20Comandante%2C%20quiero%20consultar%20disponibilidad%20%2F%20comprar%3A%20Gorra%20Monkey%20Bomb%20(Color%20Beige%20-%2020%24%20BCV)" target="_blank" rel="noopener noreferrer" class="w-full py-4 bg-green-600 hover:bg-green-500 text-white font-military text-sm uppercase tracking-widest text-center tactical-border shadow-[0_0_15px_rgba(34,197,94,0.3)] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                                CONSULTAR / COMPRAR
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- ESPACIO DISPONIBLE (PRÓXIMO PRODUCTO) -->
-                <div class="bg-[#0a0a0a] border border-dashed border-gray-700 p-8 tactical-border flex flex-col items-center justify-center text-center min-h-[420px]">
-                    <span class="text-5xl text-gray-700 font-military mb-4">📦</span>
-                    <h4 class="text-xl font-military text-gray-500 mb-2 uppercase">PRÓXIMO DROP</h4>
-                    <p class="text-gray-600 font-tech text-xs uppercase tracking-widest">Nuevas prendas y accesorios oficiales en camino.</p>
-                </div>
-
             </div>
 
+            <div id="emptyCatMsg" class="hidden py-16 text-center">
+                <p class="font-military text-2xl text-gray-500 uppercase tracking-widest">Próximamente</p>
+                <p class="font-tech text-sm text-gray-600 uppercase tracking-widest mt-2">Aún no hay productos cargados en esta categoría.</p>
+            </div>
+
+            <!-- CATÁLOGO (ORDENADO DE MAYOR A MENOR PRECIO) -->
+            <div id="merchCatalog" class="divide-y divide-white/10">
+
+                <!-- 1. MEMO CX26 (39 USDT) -->
+                <article class="merch-item py-10 max-w-xl mx-auto" data-categoria="tecnologia">
+                    <div class="relative aspect-[3/4] overflow-hidden cursor-pointer group mb-4" onclick="openProductModal('memo')">
+                        <img id="gallery-img-memo" src="" alt="Memo CX26" onerror="this.src='https://placehold.co/800x800/0a0a0a/E5C100?text=MEMO+CX26'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span id="gallery-counter-memo" class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-tech font-bold bg-black/75 text-white border border-white/15 backdrop-blur">1 / 4</span>
+                        <button type="button" onclick="event.stopPropagation(); stepProductGallery('memo', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer">‹</button>
+                        <button type="button" onclick="event.stopPropagation(); stepProductGallery('memo', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer">›</button>
+                        <div id="gallery-dots-memo" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/55 px-2.5 py-1 rounded-full border border-white/10 backdrop-blur"></div>
+                    </div>
+                    <h3 class="text-3xl font-military text-white uppercase tracking-wide">Memo CX26</h3>
+                    <div class="text-4xl font-military text-cod-gold mt-1">39 <span class="text-sm font-tech text-gray-400 uppercase tracking-widest">USDT</span></div>
+                    <div class="mt-5 flex items-center gap-2.5">
+                        <span class="text-xs font-tech uppercase tracking-widest text-gray-400 mr-1">Color:</span>
+                        <button type="button" data-color-group="memo" data-color="Negro Táctico" onclick="selectVariant(this, 'memo', 'color')" class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-tech uppercase border border-cod-gold text-cod-gold cursor-pointer">
+                            <span class="w-3 h-3 rounded-full bg-[#111111] border border-white/40"></span> Negro Táctico
+                        </button>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2">
+                        <span class="text-xs font-tech uppercase tracking-widest text-gray-400 mr-1">Compatibilidad:</span>
+                        <span class="text-xs font-tech font-normal uppercase tracking-widest text-cod-yellow">Estándar</span>
+                    </div>
+                    <details class="mt-5 border-t border-b border-white/10">
+                        <summary class="py-3 flex items-center justify-between text-xs font-tech uppercase tracking-widest text-gray-200 hover:text-cod-gold cursor-pointer list-none select-none">
+                            <span>Descripción</span><span class="accordion-chevron text-cod-gold text-sm">⌄</span>
+                        </summary>
+                        <div class="pb-4 text-sm font-tech text-gray-400 leading-relaxed space-y-1.5">
+                            <p>Accesorio tecnológico Memo CX26 para sesiones prolongadas de juego y uso intensivo.</p>
+                            <p>Precio de referencia directo en USDT, exclusivo para la categoría Tecnología.</p>
+                        </div>
+                    </details>
+                    <button type="button" onclick="addMerchToCart('memo-cx26', 'Memo CX26', 39, 'USDT', getSelectedVariant('memo', 'color', 'Negro Táctico'), 'Estándar', 'Images/Memo26a.jpg')" class="mt-6 w-full py-4 bg-orange-600 hover:bg-orange-500 text-white font-military text-base uppercase tracking-widest cursor-pointer transition-colors active:scale-[0.99]">Agregar al carrito</button>
+                </article>
+
+                <!-- 2. SHORT DE PLAYA - SKULLS CAMO ($30 BCV) -->
+                <article class="merch-item py-10 max-w-xl mx-auto" data-categoria="pantalones">
+                    <div class="relative aspect-[3/4] overflow-hidden cursor-pointer group mb-4" onclick="openProductModal('short')">
+                        <img id="gallery-img-short" src="" alt="Short de Playa - Skulls Camo" onerror="this.src='https://placehold.co/800x800/0a0a0a/E5C100?text=SHORT+SKULLS+CAMO'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span id="gallery-counter-short" class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-tech font-bold bg-black/75 text-white border border-white/15 backdrop-blur">1 / 5</span>
+                        <button type="button" onclick="event.stopPropagation(); stepProductGallery('short', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer">‹</button>
+                        <button type="button" onclick="event.stopPropagation(); stepProductGallery('short', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer">›</button>
+                        <div id="gallery-dots-short" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/55 px-2.5 py-1 rounded-full border border-white/10 backdrop-blur"></div>
+                    </div>
+                    <h3 class="text-3xl font-military text-white uppercase tracking-wide">Short de Playa - Skulls Camo</h3>
+                    <div class="text-4xl font-military text-cod-gold mt-1">$30 <span class="text-sm font-tech text-gray-400 uppercase tracking-widest">BCV</span></div>
+                    <div class="mt-5 flex flex-wrap items-center gap-2.5">
+                        <span class="text-xs font-tech uppercase tracking-widest text-gray-400 mr-1">Gamas de color:</span>
+                        <button type="button" data-color-group="short" data-color="Gama Azul Marino y Gris Hielo" onclick="selectVariant(this, 'short', 'color')" class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-tech uppercase border border-cod-gold text-cod-gold cursor-pointer">
+                            <span class="inline-flex items-center gap-1 shrink-0"><span class="w-3 h-3 rounded-full border border-white/40" style="background-color: #071427;"></span><span class="w-3 h-3 rounded-full border border-white/40" style="background-color: #BEC8CA;"></span></span>
+                            Gama Azul Marino y Gris Hielo
+                        </button>
+                        <button type="button" data-color-group="short" data-color="Gama Púrpura Plasma" onclick="selectVariant(this, 'short', 'color')" class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-tech uppercase border border-white/20 text-gray-300 cursor-pointer">
+                            <span class="inline-flex items-center gap-1 shrink-0"><span class="w-3 h-3 rounded-full border border-white/40" style="background-color: #7E567E;"></span><span class="w-3 h-3 rounded-full border border-white/40" style="background-color: #4B0A4C;"></span></span>
+                            Gama Púrpura Plasma
+                        </button>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2">
+                        <span class="text-xs font-tech uppercase tracking-widest text-gray-400">Talla:</span>
+                        <span class="text-xs font-tech font-normal uppercase tracking-widest text-cod-yellow">Confeccionado a la medida del cliente</span>
+                    </div>
+                    <details class="mt-5 border-t border-b border-white/10">
+                        <summary class="py-3 flex items-center justify-between text-xs font-tech uppercase tracking-widest text-gray-200 hover:text-cod-gold cursor-pointer list-none select-none">
+                            <span>Descripción</span><span class="accordion-chevron text-cod-gold text-sm">⌄</span>
+                        </summary>
+                        <div class="pb-4 text-sm font-tech text-gray-400 leading-relaxed space-y-1.5">
+                            <p>Short de playa edición Skulls Camo con corte táctico y confección a la medida del cliente para un ajuste preciso.</p>
+                            <p>Tela ligera de secado rápido, costuras reforzadas y estampado de alta resistencia para uso diario o playa.</p>
+                        </div>
+                    </details>
+                    <button type="button" onclick="addMerchToCart('short-skulls', 'Short de Playa - Skulls Camo', 30, 'BCV', getSelectedVariant('short', 'color', 'Gama Azul Marino y Gris Hielo'), 'Confeccionado a la medida del cliente', 'Images/skullcamoa.jpg')" class="mt-6 w-full py-4 bg-orange-600 hover:bg-orange-500 text-white font-military text-base uppercase tracking-widest cursor-pointer transition-colors active:scale-[0.99]">Agregar al carrito</button>
+                </article>
+
+                <!-- 3. MONKEY BOMB - CLÁSICA ($25 BCV) -->
+                <article class="merch-item py-10 max-w-xl mx-auto" data-categoria="gorras">
+                    <div class="relative aspect-[3/4] overflow-hidden cursor-pointer group mb-4" onclick="openProductModal('monkey-clasica')">
+                        <img id="gallery-img-monkey-clasica" src="" alt="Monkey Bomb - Clásica" onerror="this.src='https://placehold.co/800x800/0a0a0a/E5C100?text=MONKEY+BOMB+-+CLASICA'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span id="gallery-counter-monkey-clasica" class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-tech font-bold bg-black/75 text-white border border-white/15 backdrop-blur">1 / 4</span>
+                        <button type="button" onclick="event.stopPropagation(); stepProductGallery('monkey-clasica', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer">‹</button>
+                        <button type="button" onclick="event.stopPropagation(); stepProductGallery('monkey-clasica', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer">›</button>
+                        <div id="gallery-dots-monkey-clasica" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/55 px-2.5 py-1 rounded-full border border-white/10 backdrop-blur"></div>
+                    </div>
+                    <h3 class="text-3xl font-military text-white uppercase tracking-wide">Monkey Bomb - Clásica</h3>
+                    <div class="text-4xl font-military text-cod-gold mt-1">$25 <span class="text-sm font-tech text-gray-400 uppercase tracking-widest">BCV</span></div>
+                    <div class="mt-5 flex items-center gap-2.5">
+                        <span class="text-xs font-tech uppercase tracking-widest text-gray-400 mr-1">Color:</span>
+                        <button type="button" data-color-group="monkey-clasica" data-color="Beige" onclick="selectVariant(this, 'monkey-clasica', 'color')" class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-tech uppercase border border-cod-gold text-cod-gold cursor-pointer">
+                            <span class="w-3 h-3 rounded-full bg-[#C8B89D] border border-white/40"></span> Beige
+                        </button>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2">
+                        <span class="text-xs font-tech uppercase tracking-widest text-gray-400 mr-1">Talla:</span>
+                        <span class="text-xs font-tech font-normal uppercase tracking-widest text-cod-yellow">Única ajustable</span>
+                    </div>
+                    <details class="mt-5 border-t border-b border-white/10">
+                        <summary class="py-3 flex items-center justify-between text-xs font-tech uppercase tracking-widest text-gray-200 hover:text-cod-gold cursor-pointer list-none select-none">
+                            <span>Descripción</span><span class="accordion-chevron text-cod-gold text-sm">⌄</span>
+                        </summary>
+                        <div class="pb-4 text-sm font-tech text-gray-400 leading-relaxed space-y-1.5">
+                            <p>Gorra clásica Monkey Bomb en color Beige con bordado frontal de alta resistencia y estructura firme.</p>
+                            <p>Cierre ajustable en la parte trasera.</p>
+                        </div>
+                    </details>
+                    <button type="button" onclick="addMerchToCart('monkey-clasica', 'Monkey Bomb - Clásica', 25, 'BCV', getSelectedVariant('monkey-clasica', 'color', 'Beige'), 'Única ajustable', 'Images/Picsart_26-08-24_18-46-55-796.png')" class="mt-6 w-full py-4 bg-orange-600 hover:bg-orange-500 text-white font-military text-base uppercase tracking-widest cursor-pointer transition-colors active:scale-[0.99]">Agregar al carrito</button>
+                </article>
+                
+               <!-- 4. GUNZO SINISTER CHAMP - CLÁSICA ($23 BCV) -->
+                <article class="merch-item py-10 max-w-xl mx-auto" data-categoria="gorras">
+                    <div class="relative aspect-[3/4] overflow-hidden cursor-pointer group mb-4" onclick="openProductModal('gunzo-clasica')">
+                        <img id="gallery-img-gunzo-clasica" src="" alt="Gunzo Sinister Champ - Clásica" onerror="this.src='https://placehold.co/800x800/0a0a0a/E5C100?text=GUNZO+SINISTER+CHAMP'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span id="gallery-counter-gunzo-clasica" class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-tech font-bold bg-black/75 text-white border border-white/15 backdrop-blur">1 / 4</span>
+                        <button type="button" onclick="event.stopPropagation(); stepProductGallery('gunzo-clasica', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer">‹</button>
+                        <button type="button" onclick="event.stopPropagation(); stepProductGallery('gunzo-clasica', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer">›</button>
+                        <div id="gallery-dots-gunzo-clasica" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/55 px-2.5 py-1 rounded-full border border-white/10 backdrop-blur"></div>
+                    </div>
+                    <h3 class="text-3xl font-military text-white uppercase tracking-wide">Gunzo Sinister Champ - Clásica</h3>
+                    <div class="text-4xl font-military text-cod-gold mt-1">$23 <span class="text-sm font-tech text-gray-400 uppercase tracking-widest">BCV</span></div>
+                    <div class="mt-5 flex items-center gap-2.5">
+                        <span class="text-xs font-tech uppercase tracking-widest text-gray-400 mr-1">Color:</span>
+                        <button type="button" data-color-group="gunzo-clasica" data-color="Negro y Rojo" onclick="selectVariant(this, 'gunzo-clasica', 'color')" class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-tech uppercase border border-cod-gold text-cod-gold cursor-pointer">
+                            <span class="inline-flex items-center gap-1 shrink-0"><span class="w-3 h-3 rounded-full bg-[#111111] border border-white/40"></span><span class="w-3 h-3 rounded-full bg-[#DC2626] border border-white/40"></span></span>
+                            Negro y Rojo
+                        </button>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2">
+                        <span class="text-xs font-tech uppercase tracking-widest text-gray-400 mr-1">Talla:</span>
+                        <span class="text-xs font-tech font-normal uppercase tracking-widest text-cod-yellow">Única ajustable</span>
+                    </div>
+                    <details class="mt-5 border-t border-b border-white/10">
+                        <summary class="py-3 flex items-center justify-between text-xs font-tech uppercase tracking-widest text-gray-200 hover:text-cod-gold cursor-pointer list-none select-none">
+                            <span>Descripción</span><span class="accordion-chevron text-cod-gold text-sm">⌄</span>
+                        </summary>
+                        <div class="pb-4 text-sm font-tech text-gray-400 leading-relaxed space-y-1.5">
+                            <p>Gorra clásica Gunzo Sinister Champ en combinación Negro y Rojo con acabado de alta resistencia.</p>
+                            <p>Cierre ajustable en la parte trasera.</p>
+                        </div>
+                    </details>
+                    <button type="button" onclick="addMerchToCart('gunzo-clasica', 'Gunzo Sinister Champ - Clásica', 23, 'BCV', getSelectedVariant('gunzo-clasica', 'color', 'Negro y Rojo'), 'Única ajustable', 'Images/gunzoreda.jpeg')" class="mt-6 w-full py-4 bg-orange-600 hover:bg-orange-500 text-white font-military text-base uppercase tracking-widest cursor-pointer transition-colors active:scale-[0.99]">Agregar al carrito</button>
+                </article>
+
+                <!-- 5. CODM ICON - CAMIONERA ($20 / $23 BCV) -->
+                <article class="merch-item py-10 max-w-xl mx-auto" data-categoria="gorras">
+                    <div class="relative aspect-[3/4] overflow-hidden cursor-pointer group mb-4" onclick="openProductModal('codm-icon')">
+                        <img id="gallery-img-codm-icon" src="" alt="CODM Icon - Camionera" onerror="this.src='https://placehold.co/800x800/0a0a0a/E5C100?text=CODM+ICON+-+CAMIONERA'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span id="gallery-counter-codm-icon" class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-tech font-bold bg-black/75 text-white border border-white/15 backdrop-blur">1 / 4</span>
+                        <button type="button" onclick="event.stopPropagation(); stepProductGallery('codm-icon', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer">‹</button>
+                        <button type="button" onclick="event.stopPropagation(); stepProductGallery('codm-icon', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer">›</button>
+                        <div id="gallery-dots-codm-icon" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/55 px-2.5 py-1 rounded-full border border-white/10 backdrop-blur"></div>
+                    </div>
+                    <h3 class="text-3xl font-military text-white uppercase tracking-wide">CODM Icon - Camionera</h3>
+                    <div id="codmIconPrice" class="text-4xl font-military text-cod-gold mt-1">$20 <span class="text-sm font-tech text-gray-400 uppercase tracking-widest">BCV</span></div>
+                    <div class="mt-5 flex flex-wrap items-center gap-2.5">
+                        <span class="text-xs font-tech uppercase tracking-widest text-gray-400 mr-1">Colores:</span>
+                        <button type="button" data-color-group="codm-icon" data-color="Negro y Blanco" onclick="selectCodmIconColor(this, 'Negro y Blanco', 20, 'Images/codcaplogoa.jpg')" class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-tech uppercase border border-cod-gold text-cod-gold cursor-pointer">
+                            <span class="inline-flex items-center gap-1 shrink-0"><span class="w-3 h-3 rounded-full bg-[#111111] border border-white/40"></span><span class="w-3 h-3 rounded-full bg-[#F5F5F5] border border-white/40"></span></span>
+                            Negro y Blanco
+                        </button>
+                        <button type="button" data-color-group="codm-icon" data-color="Negro y Rojo" onclick="selectCodmIconColor(this, 'Negro y Rojo', 23, 'Images/codcaplogob.jpg')" class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-tech uppercase border border-white/20 text-gray-300 cursor-pointer">
+                            <span class="inline-flex items-center gap-1 shrink-0"><span class="w-3 h-3 rounded-full bg-[#111111] border border-white/40"></span><span class="w-3 h-3 rounded-full bg-[#DC2626] border border-white/40"></span></span>
+                            Negro y Rojo
+                        </button>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2">
+                        <span class="text-xs font-tech uppercase tracking-widest text-gray-400 mr-1">Talla:</span>
+                        <span class="text-xs font-tech font-normal uppercase tracking-widest text-cod-yellow">Única ajustable</span>
+                    </div>
+                    <details class="mt-5 border-t border-b border-white/10">
+                        <summary class="py-3 flex items-center justify-between text-xs font-tech uppercase tracking-widest text-gray-200 hover:text-cod-gold cursor-pointer list-none select-none">
+                            <span>Descripción</span><span class="accordion-chevron text-cod-gold text-sm">⌄</span>
+                        </summary>
+                        <div class="pb-4 text-sm font-tech text-gray-400 leading-relaxed space-y-1.5">
+                            <p>Gorra camionera CODM Icon con malla trasera transpirable. Disponible en Negro y Blanco ($20 BCV) y Negro y Rojo ($23 BCV).</p>
+                            <p>Ajuste graduable en la parte trasera.</p>
+                        </div>
+                    </details>
+                    <button type="button" onclick="addCodmIconToCart()" class="mt-6 w-full py-4 bg-orange-600 hover:bg-orange-500 text-white font-military text-base uppercase tracking-widest cursor-pointer transition-colors active:scale-[0.99]">Agregar al carrito</button>
+                </article>
+
+                <!-- 6. TAZA GUNZO'S ($15 BCV) -->
+                <article class="merch-item py-10 max-w-xl mx-auto" data-categoria="otro">
+                    <div class="relative aspect-[3/4] overflow-hidden cursor-pointer group mb-4" onclick="openProductModal('taza')">
+                        <img id="gallery-img-taza" src="" alt="TAZA GUNZO'S" onerror="this.src='https://placehold.co/800x800/0a0a0a/E5C100?text=TAZA+GUNZOS'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span id="gallery-counter-taza" class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-tech font-bold bg-black/75 text-white border border-white/15 backdrop-blur">1 / 5</span>
+                        <button type="button" onclick="event.stopPropagation(); stepProductGallery('taza', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer">‹</button>
+                        <button type="button" onclick="event.stopPropagation(); stepProductGallery('taza', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer">›</button>
+                        <div id="gallery-dots-taza" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/55 px-2.5 py-1 rounded-full border border-white/10 backdrop-blur"></div>
+                    </div>
+                    <h3 class="text-3xl font-military text-white uppercase tracking-wide">TAZA GUNZO'S</h3>
+                    <div class="text-4xl font-military text-cod-gold mt-1">$15 <span class="text-sm font-tech text-gray-400 uppercase tracking-widest">BCV</span></div>
+                    <details class="mt-5 border-t border-b border-white/10">
+                        <summary class="py-3 flex items-center justify-between text-xs font-tech uppercase tracking-widest text-gray-200 hover:text-cod-gold cursor-pointer list-none select-none">
+                            <span>Descripción</span><span class="accordion-chevron text-cod-gold text-sm">⌄</span>
+                        </summary>
+                        <div class="pb-4 text-sm font-tech text-gray-400 leading-relaxed space-y-1.5">
+                            <p>Taza temática Gunzo's ideal para tu setup o uso diario.</p>
+                            <p>Acabado resistente de alta calidad.</p>
+                        </div>
+                    </details>
+                    <button type="button" onclick="addMerchToCart('taza-gunzos', 'TAZA GUNZO\'S', 15, 'BCV', 'Estándar', 'Estándar', 'Images/cupgunzoa.jpg')" class="mt-6 w-full py-4 bg-orange-600 hover:bg-orange-500 text-white font-military text-base uppercase tracking-widest cursor-pointer transition-colors active:scale-[0.99]">Agregar al carrito</button>
+                </article>
+
+            </div>
         </div>
     </div>
-
+    
         <!-- ============================================================== -->
     <!-- VISTA OCULTA: RECARGA DE MONEDAS TIKTOK                        -->
     <!-- ============================================================== -->
@@ -2483,6 +2611,357 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
             if (m) m.classList.add('opacity-0', 'pointer-events-none');
         }
     </script>
+        <script>
+        (function () {
+            const FREE_SHIPPING_MIN = 45;
+            const WHATSAPP_PHONE = '584129562946';
+            const MERCH_RATES_CONFIG = {
+                bcvUrl: 'https://ve.dolarapi.com/v1/dolares/oficial',
+                usdtUrl: 'https://ve.dolarapi.com/v1/dolares/paralelo',
+                storageKey: 'tcod_merch_rates_v1'
+            };
+
+            const PRODUCT_GALLERIES = {
+                memo: [
+                    'Images/Memo26a.jpg',
+                    'Images/Memo26b.jpg',
+                    'Images/Memo26c.jpg',
+                    'Images/Memo26d.jpg'
+                ],
+                short: [
+                    'Images/skullcamoa.jpg',
+                    'Images/skullcamob.jpg',
+                    'Images/skullcamoc.jpg',
+                    'Images/skullcamod.jpg',
+                    'Images/skullcamoe.jpg'
+                ],
+                'monkey-clasica': [
+                    'Images/Picsart_26-08-24_18-46-55-796.png',
+                    'Images/Monkeybombgorra 1.png',
+                    'Images/Monkeybombgorra 2.png',
+                    'Images/Monkeybombgorra 3.png'
+                ],
+                'gunzo-clasica': [
+                    'Images/gunzoreda.jpeg',
+                    'Images/gunzoredb.jpeg',
+                    'Images/gunzoredd.jpeg',
+                    'Images/gunzorede.jpeg'
+                ],
+                'codm-icon': [
+                    'Images/codcaplogoa.jpg',
+                    'Images/codcaplogob.jpg',
+                    'Images/codcaplogoc.jpg',
+                    'Images/codcaplogoe.jpg'
+                ],
+                taza: [
+                    'Images/cupgunzoa.jpg',
+                    'Images/cupgunzob.jpg',
+                    'Images/cupgunzoc.jpg',
+                    'Images/cupgunzod.jpg',
+                    'Images/cupgunzoe.jpg'
+                ]
+            };
+
+            const productGalleryIndex = {
+                memo: 0,
+                short: 0,
+                'monkey-clasica': 0,
+                'gunzo-clasica': 0,
+                'codm-icon': 0,
+                taza: 0
+            };
+
+            const selectedVariants = {
+                short: { color: 'Gama Azul Marino y Gris Hielo', size: 'Confeccionado a la medida del cliente' },
+                'monkey-clasica': { color: 'Beige', size: 'Única ajustable' },
+                'gunzo-clasica': { color: 'Negro y Rojo', size: 'Única ajustable' },
+                'codm-icon': { color: 'Negro y Blanco', price: 20, img: 'Images/codcaplogoa.jpg', size: 'Única ajustable' },
+                memo: { color: 'Negro Táctico', size: 'Estándar' }
+            };
+
+            let ratesState = { bcv: null, usdt: null, source: 'sin tasa' };
+            let merchCart = [];
+
+            function isMerchViewActive() {
+                const viewMerch = document.getElementById('view-merch');
+                return Boolean(viewMerch && !viewMerch.classList.contains('hidden'));
+            }
+
+            window.renderProductGallery = function (key) {
+                const imgs = PRODUCT_GALLERIES[key];
+                if (!imgs) return;
+                const idx = productGalleryIndex[key] || 0;
+                const imgEl = document.getElementById(`gallery-img-${key}`);
+                const counterEl = document.getElementById(`gallery-counter-${key}`);
+                const dotsEl = document.getElementById(`gallery-dots-${key}`);
+
+                if (imgEl) imgEl.src = imgs[idx];
+                if (counterEl) counterEl.textContent = `${idx + 1} / ${imgs.length}`;
+                if (dotsEl) {
+                    dotsEl.innerHTML = imgs.map((_, i) => `
+                        <button type="button"
+                            onclick="event.stopPropagation(); setProductGalleryIndex('${key}', ${i})"
+                            aria-label="Foto ${i + 1}"
+                            class="gallery-dot cursor-pointer ${i === idx ? 'w-5 bg-cod-gold' : 'w-2 bg-white/50 hover:bg-white/80'}"></button>
+                    `).join('');
+                }
+            };
+
+            window.setProductGalleryIndex = function (key, idx) {
+                const imgs = PRODUCT_GALLERIES[key];
+                if (!imgs) return;
+                productGalleryIndex[key] = (idx + imgs.length) % imgs.length;
+                window.renderProductGallery(key);
+            };
+
+            window.stepProductGallery = function (key, delta) {
+                window.setProductGalleryIndex(key, (productGalleryIndex[key] || 0) + delta);
+            };
+
+            window.openProductModal = function (key) {
+                const imgs = PRODUCT_GALLERIES[key] || [];
+                if (typeof window.openGalleryModal === 'function') {
+                    window.openGalleryModal(imgs, productGalleryIndex[key] || 0);
+                }
+            };
+
+            window.selectCodmIconColor = function (btn, color, price, img) {
+                window.selectVariant(btn, 'codm-icon', 'color');
+                selectedVariants['codm-icon'].price = price;
+                selectedVariants['codm-icon'].img = img;
+                const priceEl = document.getElementById('codmIconPrice');
+                if (priceEl) {
+                    priceEl.innerHTML = `$${price} <span class="text-sm font-tech text-gray-400 uppercase tracking-widest">BCV</span>`;
+                }
+                productGalleryIndex['codm-icon'] = color === 'Negro y Rojo' ? 1 : 0;
+                window.renderProductGallery('codm-icon');
+            };
+
+            window.addCodmIconToCart = function () {
+                const v = selectedVariants['codm-icon'];
+                window.addMerchToCart('codm-icon', 'CODM Icon - Camionera', v.price, 'BCV', v.color, v.size, v.img);
+            };
+
+            window.filtrarMerch = function (categoria, btnActivo) {
+                document.querySelectorAll('.merch-cat-btn').forEach((btn) => {
+                    btn.classList.remove('bg-green-600', 'text-black', 'font-bold', 'border-green-400');
+                    btn.classList.add('bg-green-950/60', 'text-green-400', 'border-green-500/40');
+                });
+                if (btnActivo) {
+                    btnActivo.classList.remove('bg-green-950/60', 'text-green-400', 'border-green-500/40');
+                    btnActivo.classList.add('bg-green-600', 'text-black', 'font-bold', 'border-green-400');
+                }
+
+                let visibles = 0;
+                document.querySelectorAll('.merch-item').forEach((item) => {
+                    const match = categoria === 'todo' || item.dataset.categoria === categoria;
+                    item.classList.toggle('hidden', !match);
+                    if (match) visibles++;
+                });
+                const emptyMsg = document.getElementById('emptyCatMsg');
+                if (emptyMsg) emptyMsg.classList.toggle('hidden', visibles > 0);
+            };
+
+            window.selectVariant = function (btn, productKey, type) {
+                const selector = type === 'color' ? `[data-color-group="${productKey}"]` : `[data-size-group="${productKey}"]`;
+                document.querySelectorAll(selector).forEach((el) => {
+                    el.classList.remove('border-cod-gold', 'text-cod-gold');
+                    el.classList.add('border-white/20', 'text-gray-300');
+                });
+                btn.classList.remove('border-white/20', 'text-gray-300');
+                btn.classList.add('border-cod-gold', 'text-cod-gold');
+                selectedVariants[productKey] = selectedVariants[productKey] || {};
+                selectedVariants[productKey][type] = type === 'color' ? btn.dataset.color : btn.dataset.size;
+            };
+
+            window.getSelectedVariant = function (productKey, type, fallback) {
+                return (selectedVariants[productKey] && selectedVariants[productKey][type]) || fallback;
+            };
+
+            window.addMerchToCart = function (id, name, price, currency, color, size, img) {
+                if (!isMerchViewActive()) return;
+                const key = `${id}__${color}__${size}`;
+                const existing = merchCart.find((i) => i.key === key);
+                if (existing) existing.qty += 1;
+                else merchCart.push({ key, id, name, price, currency, color, size, img, qty: 1 });
+                renderMerchCart();
+                window.openMerchCart();
+            };
+
+            window.changeMerchQty = function (key, delta) {
+                const item = merchCart.find((i) => i.key === key);
+                if (!item) return;
+                item.qty += delta;
+                if (item.qty <= 0) merchCart = merchCart.filter((i) => i.key !== key);
+                renderMerchCart();
+            };
+
+            function renderMerchCart() {
+                const container = document.getElementById('merchCartItems');
+                const totalBsEl = document.getElementById('merchCartTotalBs');
+                const totalUsdtEl = document.getElementById('merchCartTotalUsdt');
+                const textEl = document.getElementById('freeShippingText');
+                const barEl = document.getElementById('freeShippingBar');
+                const titleCountEl = document.getElementById('merchCartCountTitle');
+                const viewCountEl = document.getElementById('merchViewCartCount');
+
+                const totalQty = merchCart.reduce((acc, i) => acc + i.qty, 0);
+                if (titleCountEl) titleCountEl.textContent = totalQty;
+                if (viewCountEl) viewCountEl.textContent = totalQty;
+
+                const subtotalUsdEquiv = merchCart.reduce((acc, i) => acc + i.price * i.qty, 0);
+                let totalUsdt = 0;
+                let totalBs = 0;
+
+                if (ratesState.bcv && ratesState.usdt) {
+                    merchCart.forEach((item) => {
+                        const lineTotal = item.price * item.qty;
+                        if (item.currency === 'USDT') {
+                            totalUsdt += lineTotal;
+                            totalBs += lineTotal * ratesState.usdt;
+                        } else {
+                            const bs = lineTotal * ratesState.bcv;
+                            totalBs += bs;
+                            totalUsdt += bs / ratesState.usdt;
+                        }
+                    });
+                    if (totalBsEl) {
+                        totalBsEl.textContent = totalBs.toLocaleString('es-VE', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }) + ' Bs.';
+                    }
+                    if (totalUsdtEl) totalUsdtEl.textContent = `(${totalUsdt.toFixed(2)} USDT)`;
+                } else {
+                    if (totalBsEl) totalBsEl.textContent = `${subtotalUsdEquiv} USD/USDT`;
+                    if (totalUsdtEl) totalUsdtEl.textContent = '(sin API)';
+                }
+
+                const remaining = Math.max(0, FREE_SHIPPING_MIN - subtotalUsdEquiv);
+                if (barEl) barEl.style.width = `${Math.min(100, (subtotalUsdEquiv / FREE_SHIPPING_MIN) * 100)}%`;
+
+                if (textEl && barEl) {
+                    if (subtotalUsdEquiv >= FREE_SHIPPING_MIN) {
+                        textEl.textContent = '¡Listo! Tienes envío gratis';
+                        barEl.classList.remove('bg-orange-500');
+                        barEl.classList.add('bg-green-500');
+                    } else {
+                        textEl.textContent = `Te faltan $${remaining} para el envío gratis`;
+                        barEl.classList.remove('bg-green-500');
+                        barEl.classList.add('bg-orange-500');
+                    }
+                }
+
+                if (!container) return;
+                if (!merchCart.length) {
+                    container.innerHTML = '<p class="text-sm font-tech text-gray-500 text-center py-10">Tu carrito está vacío.</p>';
+                    return;
+                }
+
+                container.innerHTML = merchCart.map((item) => `
+                    <div class="flex gap-3 pb-4 border-b border-white/10">
+                        <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/120x120/111/E5C100?text=T.COD'" class="w-16 h-16 object-cover bg-black shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-military text-white uppercase truncate">${item.name}</p>
+                            <p class="text-[11px] font-tech text-gray-400">${item.color} · ${item.size}</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="inline-flex items-center border border-white/20">
+                                    <button type="button" onclick="changeMerchQty('${item.key}', -1)" class="px-2.5 py-0.5 text-xs text-white hover:bg-white/10 cursor-pointer">-</button>
+                                    <span class="px-2.5 py-0.5 text-xs font-tech text-white">${item.qty}</span>
+                                    <button type="button" onclick="changeMerchQty('${item.key}', 1)" class="px-2.5 py-0.5 text-xs text-white hover:bg-white/10 cursor-pointer">+</button>
+                                </div>
+                                <span class="text-sm font-military text-cod-gold">${item.price * item.qty} ${item.currency}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            window.openMerchCart = function () {
+                if (!isMerchViewActive()) return;
+                const backdrop = document.getElementById('merchCartBackdrop');
+                const drawer = document.getElementById('merchCartDrawer');
+                if (backdrop) backdrop.classList.remove('hidden');
+                if (drawer) drawer.classList.remove('translate-x-full');
+            };
+
+            window.closeMerchCart = function () {
+                const backdrop = document.getElementById('merchCartBackdrop');
+                const drawer = document.getElementById('merchCartDrawer');
+                if (backdrop) backdrop.classList.add('hidden');
+                if (drawer) drawer.classList.add('translate-x-full');
+            };
+
+            window.checkoutMerchWhatsApp = function () {
+                if (!merchCart.length || !isMerchViewActive()) return;
+                const subtotalUsdEquiv = merchCart.reduce((acc, i) => acc + i.price * i.qty, 0);
+                const lines = merchCart.map((i) => `- ${i.qty}x ${i.name} (${i.color}, ${i.size}) = ${i.price * i.qty} ${i.currency}`);
+                const envio = subtotalUsdEquiv >= FREE_SHIPPING_MIN
+                    ? 'Envío gratis (pedido de $45 en adelante)'
+                    : 'Envío por MRW aprox. (Cobro a destino)';
+                let totalLine = `Total: ${subtotalUsdEquiv}`;
+                if (ratesState.bcv && ratesState.usdt) {
+                    let totalUsdt = 0;
+                    let totalBs = 0;
+                    merchCart.forEach((item) => {
+                        const lineTotal = item.price * item.qty;
+                        if (item.currency === 'USDT') {
+                            totalUsdt += lineTotal;
+                            totalBs += lineTotal * ratesState.usdt;
+                        } else {
+                            const bs = lineTotal * ratesState.bcv;
+                            totalBs += bs;
+                            totalUsdt += bs / ratesState.usdt;
+                        }
+                    });
+                    totalLine = `Total: ${totalBs.toFixed(2)} Bs. (${totalUsdt.toFixed(2)} USDT)`;
+                }
+                const msg = `Hola Comandante, quiero concretar pago de mercancía:\n${lines.join('\n')}\n${totalLine}\n${envio}`;
+                window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            };
+
+            async function fetchRate(url) {
+                const res = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                const val = parseFloat(data.promedio ?? data.venta ?? data.compra);
+                if (isNaN(val) || val <= 0) throw new Error('Tasa inválida');
+                return val;
+            }
+
+            async function actualizarTasasMerch() {
+                try {
+                    const [bcv, usdt] = await Promise.all([
+                        fetchRate(MERCH_RATES_CONFIG.bcvUrl),
+                        fetchRate(MERCH_RATES_CONFIG.usdtUrl)
+                    ]);
+                    ratesState = { bcv, usdt, source: 'live' };
+                    localStorage.setItem(MERCH_RATES_CONFIG.storageKey, JSON.stringify({ bcv, usdt, ts: Date.now() }));
+                } catch (e) {
+                    const cached = JSON.parse(localStorage.getItem(MERCH_RATES_CONFIG.storageKey) || 'null');
+                    ratesState = cached && cached.bcv && cached.usdt
+                        ? { bcv: cached.bcv, usdt: cached.usdt, source: 'cache' }
+                        : { bcv: null, usdt: null, source: 'pendiente' };
+                }
+                renderMerchCart();
+            }
+
+            const originalChangeView = window.changeView;
+            if (typeof originalChangeView === 'function') {
+                window.changeView = function (view) {
+                    if (view !== 'merch') window.closeMerchCart();
+                    originalChangeView(view);
+                };
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                Object.keys(PRODUCT_GALLERIES).forEach(window.renderProductGallery);
+                renderMerchCart();
+                actualizarTasasMerch();
+            });
+        })();
+    </script>
+                
     <script>
         // ==============================================
         // SISTEMA DE PRECIOS AUTOMÁTICOS (CP + TIKTOK)
@@ -2582,6 +3061,10 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
             // Recalcular el contador acumulado de TikTok si ya tenía monedas
             actualizarContadorTikTok();
 
+            if (typeof renderizarAcordeonTikTok === "function") {
+            renderizarAcordeonTikTok();
+                        }
+            
             if (icono) icono.classList.remove("animate-spin");
             if (btn) btn.disabled = false;
 
@@ -2694,6 +3177,37 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
             window.open(linkWa, "_blank");
         }
 
+                function toggleTiktokAccordion() {
+            const content = document.getElementById("tiktokAccordionContent");
+            const arrow = document.getElementById("tiktokAccordionArrow");
+            const btn = document.getElementById("tiktokAccordionBtn");
+            if (!content || !arrow || !btn) return;
+            const isOpening = content.classList.contains("hidden");
+            content.classList.toggle("hidden", !isOpening);
+            arrow.classList.toggle("rotate-180", isOpening);
+            btn.setAttribute("aria-expanded", isOpening ? "true" : "false");
+            renderizarAcordeonTikTok();
+        }
+
+        function renderizarAcordeonTikTok() {
+            const grid = document.getElementById("tiktokAccordionGrid");
+            if (!grid) return;
+            const cards = Array.from(document.querySelectorAll("#view-tiktok .tiktok-card"));
+            grid.innerHTML = cards.map((card) => {
+                const coins = card.getAttribute("data-coins");
+                const usdt = card.getAttribute("data-usdt");
+                const bsText = (card.querySelector(".tiktok-precio-bs")?.textContent || "...").trim();
+                return `
+                    <button type="button" onclick="changeView('tiktok'); setTimeout(() => { const el = document.querySelector('#view-tiktok .tiktok-card[data-coins=\\"${coins}\\"]'); if (el) agregarMonedasTikTok(el); }, 120);"
+                        class="bg-[#161616] border border-white/10 hover:border-[#FE2C55] p-2.5 text-center transition-all cursor-pointer">
+                        <div class="text-sm font-military text-white">${Number(coins).toLocaleString("es-VE")}</div>
+                        <div class="text-xs font-tech font-bold text-[#FE2C55] mt-0.5">${bsText}</div>
+                        <div class="text-[10px] font-tech text-gray-500 uppercase">${usdt} USDT</div>
+                    </button>
+                `;
+            }).join("");
+        }
+        
         if (document.readyState === "loading") {
             document.addEventListener("DOMContentLoaded", () => actualizarPreciosTienda(false));
         } else {
@@ -3350,7 +3864,13 @@ Pensado para los Veteranos y Nostálgicos del Black Ops.
         document.querySelectorAll('#tacticalMenu button[onclick*="tiktok"], #tacticalMenu button[onclick*="store-section"]').forEach((el) => {
             el.classList.toggle('hidden', isEn);
         });
-
+        const tAcc = document.getElementById('tiktokAccordionContent');
+        const tArr = document.getElementById('tiktokAccordionArrow');
+        const tBtn = document.getElementById('tiktokAccordionBtn');
+        if (tAcc) tAcc.classList.add('hidden');
+        if (tArr) tArr.classList.remove('rotate-180');
+        if (tBtn) tBtn.setAttribute('aria-expanded', 'false');
+    
         const ordenes = ['order-1', 'order-2', 'order-3', 'order-4', 'order-5', 'order-6'];
         [waCta, storeSec, tutSec, rankSec, combatSec, regSec].forEach((el) => {
             if (el) el.classList.remove(...ordenes);
